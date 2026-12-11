@@ -1,6 +1,7 @@
 import 'package:final_project/Data/db.dart';
 import 'package:final_project/Routing.dart';
 import 'package:flutter/material.dart';
+import 'package:final_project/Data/app_scope.dart';
 import 'package:final_project/ui/core/Pages/MainScaffold.dart';
 
 void main() async {
@@ -12,7 +13,10 @@ void main() async {
   // await database
   //   .into(database.characters).
 
-  runApp(const MyApp());
+  runApp(AppScope(
+    state: AppState(AppDatabase()),
+    child: const MyApp(),
+  ));
 }
 
 class MyApp extends StatelessWidget {

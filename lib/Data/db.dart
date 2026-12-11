@@ -39,7 +39,7 @@ class Characters extends Table {
 
   // Missing skills, features, and inventory
 
-  TextColumn get featureList => text()();
+  // TextColumn get featureList => text()();
   TextColumn get skillsList => text()();
   TextColumn get inventoryID => text()();
   TextColumn get inventoryNum => text()();
@@ -82,7 +82,8 @@ class Notes extends Table {
   IntColumn get charID => integer()();
   TextColumn get noteTitle => text()();
   TextColumn get noteDesc => text()();
-
+  DateTimeColumn get modified =>
+      dateTime().withDefault(currentDateAndTime)(); // new: set it again on every edit
 }
 
 class Weapons extends Table with ItemMixin {
@@ -119,14 +120,64 @@ class CFeatures extends Table {
 
 }
 
+class DiceRolls extends Table {
+  IntColumn get rollID => integer().autoIncrement()();
+  IntColumn get charID => integer()();
+  TextColumn get dice => text()();      // e.g. "2d6, 1d20"
+  TextColumn get results => text()();   // e.g. "4, 3, 17"
+  IntColumn get modifier => integer().withDefault(const Constant(0))();
+  IntColumn get total => integer()();
+  DateTimeColumn get rolledAt => dateTime().withDefault(currentDateAndTime)();
+}
 
-@DriftDatabase(tables: [Characters, Spells, ItemMixin, Items, Notes, Weapons, Armors, CFeatures])
+class Settings extends Table {
+  IntColumn get charID => integer()();
+  IntColumn get textSize => integer().withDefault(const Constant(100))();
+  IntColumn get textColor => integer().withDefault(const Constant(0xFFFFFFFF))();
+  IntColumn get backgroundMain => integer().withDefault(const Constant(0xFF000000))();
+  IntColumn get backgroundSecondary => integer().withDefault(const Constant(0xFFF44336))();
+  IntColumn get dicePlacement => integer().withDefault(const Constant(1))(); // 1 left, 2 right
+  @override
+  Set<Column> get primaryKey => {charID};
+}
+
+// Proposed links, so spells and features belong to a character:
+class CharacterSpells extends Table {
+  IntColumn get charID => integer()();
+  IntColumn get spellID => integer()();
+  @override
+  Set<Column> get primaryKey => {charID, spellID};
+}
+
+class CharacterFeatures extends Table {
+  IntColumn get charID => integer()();
+  IntColumn get featureID => integer()();
+  @override
+  Set<Column> get primaryKey => {charID, featureID};
+}
+
+class SpellSlots extends Table {
+  IntColumn get charID => integer()();
+  // Comma-separated lists for spell levels 1-9, e.g. "4,3,3,3,2,1,1,1,1"
+  TextColumn get maxSlots => text().withDefault(const Constant('0,0,0,0,0,0,0,0,0'))();
+  TextColumn get currentSlots => text().withDefault(const Constant('0,0,0,0,0,0,0,0,0'))();
+  @override
+  Set<Column> get primaryKey => {charID};
+}
+
+
+@DriftDatabase(tables: [
+  Characters, Spells, Items, Notes, Weapons, Armors, CFeatures,
+  DiceRolls, Settings, CharacterSpells, CharacterFeatures, SpellSlots
+])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
 
   @override
   int get schemaVersion => 1;
+
+
 
   static QueryExecutor _openConnection() {
     return driftDatabase(
@@ -135,4 +186,26 @@ class AppDatabase extends _$AppDatabase {
           databaseDirectory: getApplicationSupportDirectory,
         ));
   }
+
+  Future<void> addRoll(DiceRollsCompanion roll, int charID) async {
+    await transaction(() async {
+      await into(diceRolls).insert(roll);
+      final rows = await (select(diceRolls)
+        ..where((r) => r.charID.equals(charID))
+        ..orderBy([(r) => OrderingTerm.asc(r.rollID)]))
+          .get();
+      if (rows.length > 100) {
+        final extra = rows.take(rows.length - 100).map((r) => r.rollID);
+        await (delete(diceRolls)..where((r) => r.rollID.isIn(extra))).go();
+      }
+    });
+  }
 }
+
+List<int> parseSlots(String s) {
+  final parts = s.split(',').map((e) => int.tryParse(e.trim()) ?? 0).toList();
+  while (parts.length < 9) { parts.add(0); }
+  return parts.take(9).toList();
+}
+
+String encodeSlots(List<int> slots) => slots.join(',');

@@ -279,17 +279,6 @@ class $CharactersTable extends Characters
       'CHECK ("char_chr_sav" IN (0, 1))',
     ),
   );
-  static const VerificationMeta _featureListMeta = const VerificationMeta(
-    'featureList',
-  );
-  @override
-  late final GeneratedColumn<String> featureList = GeneratedColumn<String>(
-    'feature_list',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
   static const VerificationMeta _skillsListMeta = const VerificationMeta(
     'skillsList',
   );
@@ -349,7 +338,6 @@ class $CharactersTable extends Characters
     charIntSav,
     charWisSav,
     charChrSav,
-    featureList,
     skillsList,
     inventoryID,
     inventoryNum,
@@ -574,17 +562,6 @@ class $CharactersTable extends Characters
     } else if (isInserting) {
       context.missing(_charChrSavMeta);
     }
-    if (data.containsKey('feature_list')) {
-      context.handle(
-        _featureListMeta,
-        featureList.isAcceptableOrUnknown(
-          data['feature_list']!,
-          _featureListMeta,
-        ),
-      );
-    } else if (isInserting) {
-      context.missing(_featureListMeta);
-    }
     if (data.containsKey('skills_list')) {
       context.handle(
         _skillsListMeta,
@@ -720,10 +697,6 @@ class $CharactersTable extends Characters
         DriftSqlType.bool,
         data['${effectivePrefix}char_chr_sav'],
       )!,
-      featureList: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}feature_list'],
-      )!,
       skillsList: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}skills_list'],
@@ -770,7 +743,6 @@ class Character extends DataClass implements Insertable<Character> {
   final bool charIntSav;
   final bool charWisSav;
   final bool charChrSav;
-  final String featureList;
   final String skillsList;
   final String inventoryID;
   final String inventoryNum;
@@ -799,7 +771,6 @@ class Character extends DataClass implements Insertable<Character> {
     required this.charIntSav,
     required this.charWisSav,
     required this.charChrSav,
-    required this.featureList,
     required this.skillsList,
     required this.inventoryID,
     required this.inventoryNum,
@@ -831,7 +802,6 @@ class Character extends DataClass implements Insertable<Character> {
     map['char_int_sav'] = Variable<bool>(charIntSav);
     map['char_wis_sav'] = Variable<bool>(charWisSav);
     map['char_chr_sav'] = Variable<bool>(charChrSav);
-    map['feature_list'] = Variable<String>(featureList);
     map['skills_list'] = Variable<String>(skillsList);
     map['inventory_i_d'] = Variable<String>(inventoryID);
     map['inventory_num'] = Variable<String>(inventoryNum);
@@ -864,7 +834,6 @@ class Character extends DataClass implements Insertable<Character> {
       charIntSav: Value(charIntSav),
       charWisSav: Value(charWisSav),
       charChrSav: Value(charChrSav),
-      featureList: Value(featureList),
       skillsList: Value(skillsList),
       inventoryID: Value(inventoryID),
       inventoryNum: Value(inventoryNum),
@@ -901,7 +870,6 @@ class Character extends DataClass implements Insertable<Character> {
       charIntSav: serializer.fromJson<bool>(json['charIntSav']),
       charWisSav: serializer.fromJson<bool>(json['charWisSav']),
       charChrSav: serializer.fromJson<bool>(json['charChrSav']),
-      featureList: serializer.fromJson<String>(json['featureList']),
       skillsList: serializer.fromJson<String>(json['skillsList']),
       inventoryID: serializer.fromJson<String>(json['inventoryID']),
       inventoryNum: serializer.fromJson<String>(json['inventoryNum']),
@@ -935,7 +903,6 @@ class Character extends DataClass implements Insertable<Character> {
       'charIntSav': serializer.toJson<bool>(charIntSav),
       'charWisSav': serializer.toJson<bool>(charWisSav),
       'charChrSav': serializer.toJson<bool>(charChrSav),
-      'featureList': serializer.toJson<String>(featureList),
       'skillsList': serializer.toJson<String>(skillsList),
       'inventoryID': serializer.toJson<String>(inventoryID),
       'inventoryNum': serializer.toJson<String>(inventoryNum),
@@ -967,7 +934,6 @@ class Character extends DataClass implements Insertable<Character> {
     bool? charIntSav,
     bool? charWisSav,
     bool? charChrSav,
-    String? featureList,
     String? skillsList,
     String? inventoryID,
     String? inventoryNum,
@@ -996,7 +962,6 @@ class Character extends DataClass implements Insertable<Character> {
     charIntSav: charIntSav ?? this.charIntSav,
     charWisSav: charWisSav ?? this.charWisSav,
     charChrSav: charChrSav ?? this.charChrSav,
-    featureList: featureList ?? this.featureList,
     skillsList: skillsList ?? this.skillsList,
     inventoryID: inventoryID ?? this.inventoryID,
     inventoryNum: inventoryNum ?? this.inventoryNum,
@@ -1043,9 +1008,6 @@ class Character extends DataClass implements Insertable<Character> {
       charChrSav: data.charChrSav.present
           ? data.charChrSav.value
           : this.charChrSav,
-      featureList: data.featureList.present
-          ? data.featureList.value
-          : this.featureList,
       skillsList: data.skillsList.present
           ? data.skillsList.value
           : this.skillsList,
@@ -1085,7 +1047,6 @@ class Character extends DataClass implements Insertable<Character> {
           ..write('charIntSav: $charIntSav, ')
           ..write('charWisSav: $charWisSav, ')
           ..write('charChrSav: $charChrSav, ')
-          ..write('featureList: $featureList, ')
           ..write('skillsList: $skillsList, ')
           ..write('inventoryID: $inventoryID, ')
           ..write('inventoryNum: $inventoryNum')
@@ -1119,7 +1080,6 @@ class Character extends DataClass implements Insertable<Character> {
     charIntSav,
     charWisSav,
     charChrSav,
-    featureList,
     skillsList,
     inventoryID,
     inventoryNum,
@@ -1152,7 +1112,6 @@ class Character extends DataClass implements Insertable<Character> {
           other.charIntSav == this.charIntSav &&
           other.charWisSav == this.charWisSav &&
           other.charChrSav == this.charChrSav &&
-          other.featureList == this.featureList &&
           other.skillsList == this.skillsList &&
           other.inventoryID == this.inventoryID &&
           other.inventoryNum == this.inventoryNum);
@@ -1183,7 +1142,6 @@ class CharactersCompanion extends UpdateCompanion<Character> {
   final Value<bool> charIntSav;
   final Value<bool> charWisSav;
   final Value<bool> charChrSav;
-  final Value<String> featureList;
   final Value<String> skillsList;
   final Value<String> inventoryID;
   final Value<String> inventoryNum;
@@ -1212,7 +1170,6 @@ class CharactersCompanion extends UpdateCompanion<Character> {
     this.charIntSav = const Value.absent(),
     this.charWisSav = const Value.absent(),
     this.charChrSav = const Value.absent(),
-    this.featureList = const Value.absent(),
     this.skillsList = const Value.absent(),
     this.inventoryID = const Value.absent(),
     this.inventoryNum = const Value.absent(),
@@ -1242,7 +1199,6 @@ class CharactersCompanion extends UpdateCompanion<Character> {
     required bool charIntSav,
     required bool charWisSav,
     required bool charChrSav,
-    required String featureList,
     required String skillsList,
     required String inventoryID,
     required String inventoryNum,
@@ -1269,7 +1225,6 @@ class CharactersCompanion extends UpdateCompanion<Character> {
        charIntSav = Value(charIntSav),
        charWisSav = Value(charWisSav),
        charChrSav = Value(charChrSav),
-       featureList = Value(featureList),
        skillsList = Value(skillsList),
        inventoryID = Value(inventoryID),
        inventoryNum = Value(inventoryNum);
@@ -1298,7 +1253,6 @@ class CharactersCompanion extends UpdateCompanion<Character> {
     Expression<bool>? charIntSav,
     Expression<bool>? charWisSav,
     Expression<bool>? charChrSav,
-    Expression<String>? featureList,
     Expression<String>? skillsList,
     Expression<String>? inventoryID,
     Expression<String>? inventoryNum,
@@ -1328,7 +1282,6 @@ class CharactersCompanion extends UpdateCompanion<Character> {
       if (charIntSav != null) 'char_int_sav': charIntSav,
       if (charWisSav != null) 'char_wis_sav': charWisSav,
       if (charChrSav != null) 'char_chr_sav': charChrSav,
-      if (featureList != null) 'feature_list': featureList,
       if (skillsList != null) 'skills_list': skillsList,
       if (inventoryID != null) 'inventory_i_d': inventoryID,
       if (inventoryNum != null) 'inventory_num': inventoryNum,
@@ -1360,7 +1313,6 @@ class CharactersCompanion extends UpdateCompanion<Character> {
     Value<bool>? charIntSav,
     Value<bool>? charWisSav,
     Value<bool>? charChrSav,
-    Value<String>? featureList,
     Value<String>? skillsList,
     Value<String>? inventoryID,
     Value<String>? inventoryNum,
@@ -1390,7 +1342,6 @@ class CharactersCompanion extends UpdateCompanion<Character> {
       charIntSav: charIntSav ?? this.charIntSav,
       charWisSav: charWisSav ?? this.charWisSav,
       charChrSav: charChrSav ?? this.charChrSav,
-      featureList: featureList ?? this.featureList,
       skillsList: skillsList ?? this.skillsList,
       inventoryID: inventoryID ?? this.inventoryID,
       inventoryNum: inventoryNum ?? this.inventoryNum,
@@ -1472,9 +1423,6 @@ class CharactersCompanion extends UpdateCompanion<Character> {
     if (charChrSav.present) {
       map['char_chr_sav'] = Variable<bool>(charChrSav.value);
     }
-    if (featureList.present) {
-      map['feature_list'] = Variable<String>(featureList.value);
-    }
     if (skillsList.present) {
       map['skills_list'] = Variable<String>(skillsList.value);
     }
@@ -1514,7 +1462,6 @@ class CharactersCompanion extends UpdateCompanion<Character> {
           ..write('charIntSav: $charIntSav, ')
           ..write('charWisSav: $charWisSav, ')
           ..write('charChrSav: $charChrSav, ')
-          ..write('featureList: $featureList, ')
           ..write('skillsList: $skillsList, ')
           ..write('inventoryID: $inventoryID, ')
           ..write('inventoryNum: $inventoryNum')
@@ -2697,8 +2644,26 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _modifiedMeta = const VerificationMeta(
+    'modified',
+  );
   @override
-  List<GeneratedColumn> get $columns => [noteID, charID, noteTitle, noteDesc];
+  late final GeneratedColumn<DateTime> modified = GeneratedColumn<DateTime>(
+    'modified',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    noteID,
+    charID,
+    noteTitle,
+    noteDesc,
+    modified,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -2741,6 +2706,12 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     } else if (isInserting) {
       context.missing(_noteDescMeta);
     }
+    if (data.containsKey('modified')) {
+      context.handle(
+        _modifiedMeta,
+        modified.isAcceptableOrUnknown(data['modified']!, _modifiedMeta),
+      );
+    }
     return context;
   }
 
@@ -2766,6 +2737,10 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
         DriftSqlType.string,
         data['${effectivePrefix}note_desc'],
       )!,
+      modified: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}modified'],
+      )!,
     );
   }
 
@@ -2780,11 +2755,13 @@ class Note extends DataClass implements Insertable<Note> {
   final int charID;
   final String noteTitle;
   final String noteDesc;
+  final DateTime modified;
   const Note({
     required this.noteID,
     required this.charID,
     required this.noteTitle,
     required this.noteDesc,
+    required this.modified,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2793,6 +2770,7 @@ class Note extends DataClass implements Insertable<Note> {
     map['char_i_d'] = Variable<int>(charID);
     map['note_title'] = Variable<String>(noteTitle);
     map['note_desc'] = Variable<String>(noteDesc);
+    map['modified'] = Variable<DateTime>(modified);
     return map;
   }
 
@@ -2802,6 +2780,7 @@ class Note extends DataClass implements Insertable<Note> {
       charID: Value(charID),
       noteTitle: Value(noteTitle),
       noteDesc: Value(noteDesc),
+      modified: Value(modified),
     );
   }
 
@@ -2815,6 +2794,7 @@ class Note extends DataClass implements Insertable<Note> {
       charID: serializer.fromJson<int>(json['charID']),
       noteTitle: serializer.fromJson<String>(json['noteTitle']),
       noteDesc: serializer.fromJson<String>(json['noteDesc']),
+      modified: serializer.fromJson<DateTime>(json['modified']),
     );
   }
   @override
@@ -2825,6 +2805,7 @@ class Note extends DataClass implements Insertable<Note> {
       'charID': serializer.toJson<int>(charID),
       'noteTitle': serializer.toJson<String>(noteTitle),
       'noteDesc': serializer.toJson<String>(noteDesc),
+      'modified': serializer.toJson<DateTime>(modified),
     };
   }
 
@@ -2833,11 +2814,13 @@ class Note extends DataClass implements Insertable<Note> {
     int? charID,
     String? noteTitle,
     String? noteDesc,
+    DateTime? modified,
   }) => Note(
     noteID: noteID ?? this.noteID,
     charID: charID ?? this.charID,
     noteTitle: noteTitle ?? this.noteTitle,
     noteDesc: noteDesc ?? this.noteDesc,
+    modified: modified ?? this.modified,
   );
   Note copyWithCompanion(NotesCompanion data) {
     return Note(
@@ -2845,6 +2828,7 @@ class Note extends DataClass implements Insertable<Note> {
       charID: data.charID.present ? data.charID.value : this.charID,
       noteTitle: data.noteTitle.present ? data.noteTitle.value : this.noteTitle,
       noteDesc: data.noteDesc.present ? data.noteDesc.value : this.noteDesc,
+      modified: data.modified.present ? data.modified.value : this.modified,
     );
   }
 
@@ -2854,13 +2838,15 @@ class Note extends DataClass implements Insertable<Note> {
           ..write('noteID: $noteID, ')
           ..write('charID: $charID, ')
           ..write('noteTitle: $noteTitle, ')
-          ..write('noteDesc: $noteDesc')
+          ..write('noteDesc: $noteDesc, ')
+          ..write('modified: $modified')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(noteID, charID, noteTitle, noteDesc);
+  int get hashCode =>
+      Object.hash(noteID, charID, noteTitle, noteDesc, modified);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -2868,7 +2854,8 @@ class Note extends DataClass implements Insertable<Note> {
           other.noteID == this.noteID &&
           other.charID == this.charID &&
           other.noteTitle == this.noteTitle &&
-          other.noteDesc == this.noteDesc);
+          other.noteDesc == this.noteDesc &&
+          other.modified == this.modified);
 }
 
 class NotesCompanion extends UpdateCompanion<Note> {
@@ -2876,17 +2863,20 @@ class NotesCompanion extends UpdateCompanion<Note> {
   final Value<int> charID;
   final Value<String> noteTitle;
   final Value<String> noteDesc;
+  final Value<DateTime> modified;
   const NotesCompanion({
     this.noteID = const Value.absent(),
     this.charID = const Value.absent(),
     this.noteTitle = const Value.absent(),
     this.noteDesc = const Value.absent(),
+    this.modified = const Value.absent(),
   });
   NotesCompanion.insert({
     this.noteID = const Value.absent(),
     required int charID,
     required String noteTitle,
     required String noteDesc,
+    this.modified = const Value.absent(),
   }) : charID = Value(charID),
        noteTitle = Value(noteTitle),
        noteDesc = Value(noteDesc);
@@ -2895,12 +2885,14 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Expression<int>? charID,
     Expression<String>? noteTitle,
     Expression<String>? noteDesc,
+    Expression<DateTime>? modified,
   }) {
     return RawValuesInsertable({
       if (noteID != null) 'note_i_d': noteID,
       if (charID != null) 'char_i_d': charID,
       if (noteTitle != null) 'note_title': noteTitle,
       if (noteDesc != null) 'note_desc': noteDesc,
+      if (modified != null) 'modified': modified,
     });
   }
 
@@ -2909,12 +2901,14 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Value<int>? charID,
     Value<String>? noteTitle,
     Value<String>? noteDesc,
+    Value<DateTime>? modified,
   }) {
     return NotesCompanion(
       noteID: noteID ?? this.noteID,
       charID: charID ?? this.charID,
       noteTitle: noteTitle ?? this.noteTitle,
       noteDesc: noteDesc ?? this.noteDesc,
+      modified: modified ?? this.modified,
     );
   }
 
@@ -2933,6 +2927,9 @@ class NotesCompanion extends UpdateCompanion<Note> {
     if (noteDesc.present) {
       map['note_desc'] = Variable<String>(noteDesc.value);
     }
+    if (modified.present) {
+      map['modified'] = Variable<DateTime>(modified.value);
+    }
     return map;
   }
 
@@ -2942,7 +2939,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
           ..write('noteID: $noteID, ')
           ..write('charID: $charID, ')
           ..write('noteTitle: $noteTitle, ')
-          ..write('noteDesc: $noteDesc')
+          ..write('noteDesc: $noteDesc, ')
+          ..write('modified: $modified')
           ..write(')'))
         .toString();
   }
@@ -2997,28 +2995,6 @@ class $WeaponsTable extends Weapons with TableInfo<$WeaponsTable, Weapon> {
     aliasedName,
     false,
     type: DriftSqlType.int,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _weaponNameMeta = const VerificationMeta(
-    'weaponName',
-  );
-  @override
-  late final GeneratedColumn<String> weaponName = GeneratedColumn<String>(
-    'weapon_name',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _weaponDescMeta = const VerificationMeta(
-    'weaponDesc',
-  );
-  @override
-  late final GeneratedColumn<String> weaponDesc = GeneratedColumn<String>(
-    'weapon_desc',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
   static const VerificationMeta _damageDieSizeMeta = const VerificationMeta(
@@ -3102,8 +3078,6 @@ class $WeaponsTable extends Weapons with TableInfo<$WeaponsTable, Weapon> {
     itemName,
     itemDescription,
     itemCat,
-    weaponName,
-    weaponDesc,
     damageDieSize,
     numDice,
     damageType,
@@ -3156,22 +3130,6 @@ class $WeaponsTable extends Weapons with TableInfo<$WeaponsTable, Weapon> {
       );
     } else if (isInserting) {
       context.missing(_itemCatMeta);
-    }
-    if (data.containsKey('weapon_name')) {
-      context.handle(
-        _weaponNameMeta,
-        weaponName.isAcceptableOrUnknown(data['weapon_name']!, _weaponNameMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_weaponNameMeta);
-    }
-    if (data.containsKey('weapon_desc')) {
-      context.handle(
-        _weaponDescMeta,
-        weaponDesc.isAcceptableOrUnknown(data['weapon_desc']!, _weaponDescMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_weaponDescMeta);
     }
     if (data.containsKey('damage_die_size')) {
       context.handle(
@@ -3260,14 +3218,6 @@ class $WeaponsTable extends Weapons with TableInfo<$WeaponsTable, Weapon> {
         DriftSqlType.int,
         data['${effectivePrefix}item_cat'],
       )!,
-      weaponName: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}weapon_name'],
-      )!,
-      weaponDesc: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}weapon_desc'],
-      )!,
       damageDieSize: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}damage_die_size'],
@@ -3310,8 +3260,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
   final String itemName;
   final String itemDescription;
   final int itemCat;
-  final String weaponName;
-  final String weaponDesc;
   final int damageDieSize;
   final int numDice;
   final String damageType;
@@ -3324,8 +3272,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
     required this.itemName,
     required this.itemDescription,
     required this.itemCat,
-    required this.weaponName,
-    required this.weaponDesc,
     required this.damageDieSize,
     required this.numDice,
     required this.damageType,
@@ -3341,8 +3287,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
     map['item_name'] = Variable<String>(itemName);
     map['item_description'] = Variable<String>(itemDescription);
     map['item_cat'] = Variable<int>(itemCat);
-    map['weapon_name'] = Variable<String>(weaponName);
-    map['weapon_desc'] = Variable<String>(weaponDesc);
     map['damage_die_size'] = Variable<int>(damageDieSize);
     map['num_dice'] = Variable<int>(numDice);
     map['damage_type'] = Variable<String>(damageType);
@@ -3359,8 +3303,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
       itemName: Value(itemName),
       itemDescription: Value(itemDescription),
       itemCat: Value(itemCat),
-      weaponName: Value(weaponName),
-      weaponDesc: Value(weaponDesc),
       damageDieSize: Value(damageDieSize),
       numDice: Value(numDice),
       damageType: Value(damageType),
@@ -3381,8 +3323,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
       itemName: serializer.fromJson<String>(json['itemName']),
       itemDescription: serializer.fromJson<String>(json['itemDescription']),
       itemCat: serializer.fromJson<int>(json['itemCat']),
-      weaponName: serializer.fromJson<String>(json['weaponName']),
-      weaponDesc: serializer.fromJson<String>(json['weaponDesc']),
       damageDieSize: serializer.fromJson<int>(json['damageDieSize']),
       numDice: serializer.fromJson<int>(json['numDice']),
       damageType: serializer.fromJson<String>(json['damageType']),
@@ -3400,8 +3340,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
       'itemName': serializer.toJson<String>(itemName),
       'itemDescription': serializer.toJson<String>(itemDescription),
       'itemCat': serializer.toJson<int>(itemCat),
-      'weaponName': serializer.toJson<String>(weaponName),
-      'weaponDesc': serializer.toJson<String>(weaponDesc),
       'damageDieSize': serializer.toJson<int>(damageDieSize),
       'numDice': serializer.toJson<int>(numDice),
       'damageType': serializer.toJson<String>(damageType),
@@ -3417,8 +3355,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
     String? itemName,
     String? itemDescription,
     int? itemCat,
-    String? weaponName,
-    String? weaponDesc,
     int? damageDieSize,
     int? numDice,
     String? damageType,
@@ -3431,8 +3367,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
     itemName: itemName ?? this.itemName,
     itemDescription: itemDescription ?? this.itemDescription,
     itemCat: itemCat ?? this.itemCat,
-    weaponName: weaponName ?? this.weaponName,
-    weaponDesc: weaponDesc ?? this.weaponDesc,
     damageDieSize: damageDieSize ?? this.damageDieSize,
     numDice: numDice ?? this.numDice,
     damageType: damageType ?? this.damageType,
@@ -3449,12 +3383,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
           ? data.itemDescription.value
           : this.itemDescription,
       itemCat: data.itemCat.present ? data.itemCat.value : this.itemCat,
-      weaponName: data.weaponName.present
-          ? data.weaponName.value
-          : this.weaponName,
-      weaponDesc: data.weaponDesc.present
-          ? data.weaponDesc.value
-          : this.weaponDesc,
       damageDieSize: data.damageDieSize.present
           ? data.damageDieSize.value
           : this.damageDieSize,
@@ -3482,8 +3410,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
           ..write('itemName: $itemName, ')
           ..write('itemDescription: $itemDescription, ')
           ..write('itemCat: $itemCat, ')
-          ..write('weaponName: $weaponName, ')
-          ..write('weaponDesc: $weaponDesc, ')
           ..write('damageDieSize: $damageDieSize, ')
           ..write('numDice: $numDice, ')
           ..write('damageType: $damageType, ')
@@ -3501,8 +3427,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
     itemName,
     itemDescription,
     itemCat,
-    weaponName,
-    weaponDesc,
     damageDieSize,
     numDice,
     damageType,
@@ -3519,8 +3443,6 @@ class Weapon extends DataClass implements Insertable<Weapon> {
           other.itemName == this.itemName &&
           other.itemDescription == this.itemDescription &&
           other.itemCat == this.itemCat &&
-          other.weaponName == this.weaponName &&
-          other.weaponDesc == this.weaponDesc &&
           other.damageDieSize == this.damageDieSize &&
           other.numDice == this.numDice &&
           other.damageType == this.damageType &&
@@ -3535,8 +3457,6 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
   final Value<String> itemName;
   final Value<String> itemDescription;
   final Value<int> itemCat;
-  final Value<String> weaponName;
-  final Value<String> weaponDesc;
   final Value<int> damageDieSize;
   final Value<int> numDice;
   final Value<String> damageType;
@@ -3549,8 +3469,6 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
     this.itemName = const Value.absent(),
     this.itemDescription = const Value.absent(),
     this.itemCat = const Value.absent(),
-    this.weaponName = const Value.absent(),
-    this.weaponDesc = const Value.absent(),
     this.damageDieSize = const Value.absent(),
     this.numDice = const Value.absent(),
     this.damageType = const Value.absent(),
@@ -3564,8 +3482,6 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
     required String itemName,
     required String itemDescription,
     required int itemCat,
-    required String weaponName,
-    required String weaponDesc,
     required int damageDieSize,
     required int numDice,
     required String damageType,
@@ -3576,8 +3492,6 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
   }) : itemName = Value(itemName),
        itemDescription = Value(itemDescription),
        itemCat = Value(itemCat),
-       weaponName = Value(weaponName),
-       weaponDesc = Value(weaponDesc),
        damageDieSize = Value(damageDieSize),
        numDice = Value(numDice),
        damageType = Value(damageType),
@@ -3590,8 +3504,6 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
     Expression<String>? itemName,
     Expression<String>? itemDescription,
     Expression<int>? itemCat,
-    Expression<String>? weaponName,
-    Expression<String>? weaponDesc,
     Expression<int>? damageDieSize,
     Expression<int>? numDice,
     Expression<String>? damageType,
@@ -3605,8 +3517,6 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
       if (itemName != null) 'item_name': itemName,
       if (itemDescription != null) 'item_description': itemDescription,
       if (itemCat != null) 'item_cat': itemCat,
-      if (weaponName != null) 'weapon_name': weaponName,
-      if (weaponDesc != null) 'weapon_desc': weaponDesc,
       if (damageDieSize != null) 'damage_die_size': damageDieSize,
       if (numDice != null) 'num_dice': numDice,
       if (damageType != null) 'damage_type': damageType,
@@ -3622,8 +3532,6 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
     Value<String>? itemName,
     Value<String>? itemDescription,
     Value<int>? itemCat,
-    Value<String>? weaponName,
-    Value<String>? weaponDesc,
     Value<int>? damageDieSize,
     Value<int>? numDice,
     Value<String>? damageType,
@@ -3637,8 +3545,6 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
       itemName: itemName ?? this.itemName,
       itemDescription: itemDescription ?? this.itemDescription,
       itemCat: itemCat ?? this.itemCat,
-      weaponName: weaponName ?? this.weaponName,
-      weaponDesc: weaponDesc ?? this.weaponDesc,
       damageDieSize: damageDieSize ?? this.damageDieSize,
       numDice: numDice ?? this.numDice,
       damageType: damageType ?? this.damageType,
@@ -3663,12 +3569,6 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
     }
     if (itemCat.present) {
       map['item_cat'] = Variable<int>(itemCat.value);
-    }
-    if (weaponName.present) {
-      map['weapon_name'] = Variable<String>(weaponName.value);
-    }
-    if (weaponDesc.present) {
-      map['weapon_desc'] = Variable<String>(weaponDesc.value);
     }
     if (damageDieSize.present) {
       map['damage_die_size'] = Variable<int>(damageDieSize.value);
@@ -3701,8 +3601,6 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
           ..write('itemName: $itemName, ')
           ..write('itemDescription: $itemDescription, ')
           ..write('itemCat: $itemCat, ')
-          ..write('weaponName: $weaponName, ')
-          ..write('weaponDesc: $weaponDesc, ')
           ..write('damageDieSize: $damageDieSize, ')
           ..write('numDice: $numDice, ')
           ..write('damageType: $damageType, ')
@@ -4579,6 +4477,1541 @@ class CFeaturesCompanion extends UpdateCompanion<CFeature> {
   }
 }
 
+class $DiceRollsTable extends DiceRolls
+    with TableInfo<$DiceRollsTable, DiceRoll> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DiceRollsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _rollIDMeta = const VerificationMeta('rollID');
+  @override
+  late final GeneratedColumn<int> rollID = GeneratedColumn<int>(
+    'roll_i_d',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _charIDMeta = const VerificationMeta('charID');
+  @override
+  late final GeneratedColumn<int> charID = GeneratedColumn<int>(
+    'char_i_d',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diceMeta = const VerificationMeta('dice');
+  @override
+  late final GeneratedColumn<String> dice = GeneratedColumn<String>(
+    'dice',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resultsMeta = const VerificationMeta(
+    'results',
+  );
+  @override
+  late final GeneratedColumn<String> results = GeneratedColumn<String>(
+    'results',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _modifierMeta = const VerificationMeta(
+    'modifier',
+  );
+  @override
+  late final GeneratedColumn<int> modifier = GeneratedColumn<int>(
+    'modifier',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _totalMeta = const VerificationMeta('total');
+  @override
+  late final GeneratedColumn<int> total = GeneratedColumn<int>(
+    'total',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rolledAtMeta = const VerificationMeta(
+    'rolledAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> rolledAt = GeneratedColumn<DateTime>(
+    'rolled_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    rollID,
+    charID,
+    dice,
+    results,
+    modifier,
+    total,
+    rolledAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'dice_rolls';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DiceRoll> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('roll_i_d')) {
+      context.handle(
+        _rollIDMeta,
+        rollID.isAcceptableOrUnknown(data['roll_i_d']!, _rollIDMeta),
+      );
+    }
+    if (data.containsKey('char_i_d')) {
+      context.handle(
+        _charIDMeta,
+        charID.isAcceptableOrUnknown(data['char_i_d']!, _charIDMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_charIDMeta);
+    }
+    if (data.containsKey('dice')) {
+      context.handle(
+        _diceMeta,
+        dice.isAcceptableOrUnknown(data['dice']!, _diceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diceMeta);
+    }
+    if (data.containsKey('results')) {
+      context.handle(
+        _resultsMeta,
+        results.isAcceptableOrUnknown(data['results']!, _resultsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_resultsMeta);
+    }
+    if (data.containsKey('modifier')) {
+      context.handle(
+        _modifierMeta,
+        modifier.isAcceptableOrUnknown(data['modifier']!, _modifierMeta),
+      );
+    }
+    if (data.containsKey('total')) {
+      context.handle(
+        _totalMeta,
+        total.isAcceptableOrUnknown(data['total']!, _totalMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_totalMeta);
+    }
+    if (data.containsKey('rolled_at')) {
+      context.handle(
+        _rolledAtMeta,
+        rolledAt.isAcceptableOrUnknown(data['rolled_at']!, _rolledAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {rollID};
+  @override
+  DiceRoll map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DiceRoll(
+      rollID: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}roll_i_d'],
+      )!,
+      charID: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}char_i_d'],
+      )!,
+      dice: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}dice'],
+      )!,
+      results: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}results'],
+      )!,
+      modifier: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}modifier'],
+      )!,
+      total: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total'],
+      )!,
+      rolledAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}rolled_at'],
+      )!,
+    );
+  }
+
+  @override
+  $DiceRollsTable createAlias(String alias) {
+    return $DiceRollsTable(attachedDatabase, alias);
+  }
+}
+
+class DiceRoll extends DataClass implements Insertable<DiceRoll> {
+  final int rollID;
+  final int charID;
+  final String dice;
+  final String results;
+  final int modifier;
+  final int total;
+  final DateTime rolledAt;
+  const DiceRoll({
+    required this.rollID,
+    required this.charID,
+    required this.dice,
+    required this.results,
+    required this.modifier,
+    required this.total,
+    required this.rolledAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['roll_i_d'] = Variable<int>(rollID);
+    map['char_i_d'] = Variable<int>(charID);
+    map['dice'] = Variable<String>(dice);
+    map['results'] = Variable<String>(results);
+    map['modifier'] = Variable<int>(modifier);
+    map['total'] = Variable<int>(total);
+    map['rolled_at'] = Variable<DateTime>(rolledAt);
+    return map;
+  }
+
+  DiceRollsCompanion toCompanion(bool nullToAbsent) {
+    return DiceRollsCompanion(
+      rollID: Value(rollID),
+      charID: Value(charID),
+      dice: Value(dice),
+      results: Value(results),
+      modifier: Value(modifier),
+      total: Value(total),
+      rolledAt: Value(rolledAt),
+    );
+  }
+
+  factory DiceRoll.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DiceRoll(
+      rollID: serializer.fromJson<int>(json['rollID']),
+      charID: serializer.fromJson<int>(json['charID']),
+      dice: serializer.fromJson<String>(json['dice']),
+      results: serializer.fromJson<String>(json['results']),
+      modifier: serializer.fromJson<int>(json['modifier']),
+      total: serializer.fromJson<int>(json['total']),
+      rolledAt: serializer.fromJson<DateTime>(json['rolledAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'rollID': serializer.toJson<int>(rollID),
+      'charID': serializer.toJson<int>(charID),
+      'dice': serializer.toJson<String>(dice),
+      'results': serializer.toJson<String>(results),
+      'modifier': serializer.toJson<int>(modifier),
+      'total': serializer.toJson<int>(total),
+      'rolledAt': serializer.toJson<DateTime>(rolledAt),
+    };
+  }
+
+  DiceRoll copyWith({
+    int? rollID,
+    int? charID,
+    String? dice,
+    String? results,
+    int? modifier,
+    int? total,
+    DateTime? rolledAt,
+  }) => DiceRoll(
+    rollID: rollID ?? this.rollID,
+    charID: charID ?? this.charID,
+    dice: dice ?? this.dice,
+    results: results ?? this.results,
+    modifier: modifier ?? this.modifier,
+    total: total ?? this.total,
+    rolledAt: rolledAt ?? this.rolledAt,
+  );
+  DiceRoll copyWithCompanion(DiceRollsCompanion data) {
+    return DiceRoll(
+      rollID: data.rollID.present ? data.rollID.value : this.rollID,
+      charID: data.charID.present ? data.charID.value : this.charID,
+      dice: data.dice.present ? data.dice.value : this.dice,
+      results: data.results.present ? data.results.value : this.results,
+      modifier: data.modifier.present ? data.modifier.value : this.modifier,
+      total: data.total.present ? data.total.value : this.total,
+      rolledAt: data.rolledAt.present ? data.rolledAt.value : this.rolledAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DiceRoll(')
+          ..write('rollID: $rollID, ')
+          ..write('charID: $charID, ')
+          ..write('dice: $dice, ')
+          ..write('results: $results, ')
+          ..write('modifier: $modifier, ')
+          ..write('total: $total, ')
+          ..write('rolledAt: $rolledAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(rollID, charID, dice, results, modifier, total, rolledAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DiceRoll &&
+          other.rollID == this.rollID &&
+          other.charID == this.charID &&
+          other.dice == this.dice &&
+          other.results == this.results &&
+          other.modifier == this.modifier &&
+          other.total == this.total &&
+          other.rolledAt == this.rolledAt);
+}
+
+class DiceRollsCompanion extends UpdateCompanion<DiceRoll> {
+  final Value<int> rollID;
+  final Value<int> charID;
+  final Value<String> dice;
+  final Value<String> results;
+  final Value<int> modifier;
+  final Value<int> total;
+  final Value<DateTime> rolledAt;
+  const DiceRollsCompanion({
+    this.rollID = const Value.absent(),
+    this.charID = const Value.absent(),
+    this.dice = const Value.absent(),
+    this.results = const Value.absent(),
+    this.modifier = const Value.absent(),
+    this.total = const Value.absent(),
+    this.rolledAt = const Value.absent(),
+  });
+  DiceRollsCompanion.insert({
+    this.rollID = const Value.absent(),
+    required int charID,
+    required String dice,
+    required String results,
+    this.modifier = const Value.absent(),
+    required int total,
+    this.rolledAt = const Value.absent(),
+  }) : charID = Value(charID),
+       dice = Value(dice),
+       results = Value(results),
+       total = Value(total);
+  static Insertable<DiceRoll> custom({
+    Expression<int>? rollID,
+    Expression<int>? charID,
+    Expression<String>? dice,
+    Expression<String>? results,
+    Expression<int>? modifier,
+    Expression<int>? total,
+    Expression<DateTime>? rolledAt,
+  }) {
+    return RawValuesInsertable({
+      if (rollID != null) 'roll_i_d': rollID,
+      if (charID != null) 'char_i_d': charID,
+      if (dice != null) 'dice': dice,
+      if (results != null) 'results': results,
+      if (modifier != null) 'modifier': modifier,
+      if (total != null) 'total': total,
+      if (rolledAt != null) 'rolled_at': rolledAt,
+    });
+  }
+
+  DiceRollsCompanion copyWith({
+    Value<int>? rollID,
+    Value<int>? charID,
+    Value<String>? dice,
+    Value<String>? results,
+    Value<int>? modifier,
+    Value<int>? total,
+    Value<DateTime>? rolledAt,
+  }) {
+    return DiceRollsCompanion(
+      rollID: rollID ?? this.rollID,
+      charID: charID ?? this.charID,
+      dice: dice ?? this.dice,
+      results: results ?? this.results,
+      modifier: modifier ?? this.modifier,
+      total: total ?? this.total,
+      rolledAt: rolledAt ?? this.rolledAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (rollID.present) {
+      map['roll_i_d'] = Variable<int>(rollID.value);
+    }
+    if (charID.present) {
+      map['char_i_d'] = Variable<int>(charID.value);
+    }
+    if (dice.present) {
+      map['dice'] = Variable<String>(dice.value);
+    }
+    if (results.present) {
+      map['results'] = Variable<String>(results.value);
+    }
+    if (modifier.present) {
+      map['modifier'] = Variable<int>(modifier.value);
+    }
+    if (total.present) {
+      map['total'] = Variable<int>(total.value);
+    }
+    if (rolledAt.present) {
+      map['rolled_at'] = Variable<DateTime>(rolledAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DiceRollsCompanion(')
+          ..write('rollID: $rollID, ')
+          ..write('charID: $charID, ')
+          ..write('dice: $dice, ')
+          ..write('results: $results, ')
+          ..write('modifier: $modifier, ')
+          ..write('total: $total, ')
+          ..write('rolledAt: $rolledAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SettingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _charIDMeta = const VerificationMeta('charID');
+  @override
+  late final GeneratedColumn<int> charID = GeneratedColumn<int>(
+    'char_i_d',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _textSizeMeta = const VerificationMeta(
+    'textSize',
+  );
+  @override
+  late final GeneratedColumn<int> textSize = GeneratedColumn<int>(
+    'text_size',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(100),
+  );
+  static const VerificationMeta _textColorMeta = const VerificationMeta(
+    'textColor',
+  );
+  @override
+  late final GeneratedColumn<int> textColor = GeneratedColumn<int>(
+    'text_color',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0xFFFFFFFF),
+  );
+  static const VerificationMeta _backgroundMainMeta = const VerificationMeta(
+    'backgroundMain',
+  );
+  @override
+  late final GeneratedColumn<int> backgroundMain = GeneratedColumn<int>(
+    'background_main',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0xFF000000),
+  );
+  static const VerificationMeta _backgroundSecondaryMeta =
+      const VerificationMeta('backgroundSecondary');
+  @override
+  late final GeneratedColumn<int> backgroundSecondary = GeneratedColumn<int>(
+    'background_secondary',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0xFFF44336),
+  );
+  static const VerificationMeta _dicePlacementMeta = const VerificationMeta(
+    'dicePlacement',
+  );
+  @override
+  late final GeneratedColumn<int> dicePlacement = GeneratedColumn<int>(
+    'dice_placement',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    charID,
+    textSize,
+    textColor,
+    backgroundMain,
+    backgroundSecondary,
+    dicePlacement,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Setting> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('char_i_d')) {
+      context.handle(
+        _charIDMeta,
+        charID.isAcceptableOrUnknown(data['char_i_d']!, _charIDMeta),
+      );
+    }
+    if (data.containsKey('text_size')) {
+      context.handle(
+        _textSizeMeta,
+        textSize.isAcceptableOrUnknown(data['text_size']!, _textSizeMeta),
+      );
+    }
+    if (data.containsKey('text_color')) {
+      context.handle(
+        _textColorMeta,
+        textColor.isAcceptableOrUnknown(data['text_color']!, _textColorMeta),
+      );
+    }
+    if (data.containsKey('background_main')) {
+      context.handle(
+        _backgroundMainMeta,
+        backgroundMain.isAcceptableOrUnknown(
+          data['background_main']!,
+          _backgroundMainMeta,
+        ),
+      );
+    }
+    if (data.containsKey('background_secondary')) {
+      context.handle(
+        _backgroundSecondaryMeta,
+        backgroundSecondary.isAcceptableOrUnknown(
+          data['background_secondary']!,
+          _backgroundSecondaryMeta,
+        ),
+      );
+    }
+    if (data.containsKey('dice_placement')) {
+      context.handle(
+        _dicePlacementMeta,
+        dicePlacement.isAcceptableOrUnknown(
+          data['dice_placement']!,
+          _dicePlacementMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {charID};
+  @override
+  Setting map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Setting(
+      charID: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}char_i_d'],
+      )!,
+      textSize: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}text_size'],
+      )!,
+      textColor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}text_color'],
+      )!,
+      backgroundMain: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}background_main'],
+      )!,
+      backgroundSecondary: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}background_secondary'],
+      )!,
+      dicePlacement: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}dice_placement'],
+      )!,
+    );
+  }
+
+  @override
+  $SettingsTable createAlias(String alias) {
+    return $SettingsTable(attachedDatabase, alias);
+  }
+}
+
+class Setting extends DataClass implements Insertable<Setting> {
+  final int charID;
+  final int textSize;
+  final int textColor;
+  final int backgroundMain;
+  final int backgroundSecondary;
+  final int dicePlacement;
+  const Setting({
+    required this.charID,
+    required this.textSize,
+    required this.textColor,
+    required this.backgroundMain,
+    required this.backgroundSecondary,
+    required this.dicePlacement,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['char_i_d'] = Variable<int>(charID);
+    map['text_size'] = Variable<int>(textSize);
+    map['text_color'] = Variable<int>(textColor);
+    map['background_main'] = Variable<int>(backgroundMain);
+    map['background_secondary'] = Variable<int>(backgroundSecondary);
+    map['dice_placement'] = Variable<int>(dicePlacement);
+    return map;
+  }
+
+  SettingsCompanion toCompanion(bool nullToAbsent) {
+    return SettingsCompanion(
+      charID: Value(charID),
+      textSize: Value(textSize),
+      textColor: Value(textColor),
+      backgroundMain: Value(backgroundMain),
+      backgroundSecondary: Value(backgroundSecondary),
+      dicePlacement: Value(dicePlacement),
+    );
+  }
+
+  factory Setting.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Setting(
+      charID: serializer.fromJson<int>(json['charID']),
+      textSize: serializer.fromJson<int>(json['textSize']),
+      textColor: serializer.fromJson<int>(json['textColor']),
+      backgroundMain: serializer.fromJson<int>(json['backgroundMain']),
+      backgroundSecondary: serializer.fromJson<int>(
+        json['backgroundSecondary'],
+      ),
+      dicePlacement: serializer.fromJson<int>(json['dicePlacement']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'charID': serializer.toJson<int>(charID),
+      'textSize': serializer.toJson<int>(textSize),
+      'textColor': serializer.toJson<int>(textColor),
+      'backgroundMain': serializer.toJson<int>(backgroundMain),
+      'backgroundSecondary': serializer.toJson<int>(backgroundSecondary),
+      'dicePlacement': serializer.toJson<int>(dicePlacement),
+    };
+  }
+
+  Setting copyWith({
+    int? charID,
+    int? textSize,
+    int? textColor,
+    int? backgroundMain,
+    int? backgroundSecondary,
+    int? dicePlacement,
+  }) => Setting(
+    charID: charID ?? this.charID,
+    textSize: textSize ?? this.textSize,
+    textColor: textColor ?? this.textColor,
+    backgroundMain: backgroundMain ?? this.backgroundMain,
+    backgroundSecondary: backgroundSecondary ?? this.backgroundSecondary,
+    dicePlacement: dicePlacement ?? this.dicePlacement,
+  );
+  Setting copyWithCompanion(SettingsCompanion data) {
+    return Setting(
+      charID: data.charID.present ? data.charID.value : this.charID,
+      textSize: data.textSize.present ? data.textSize.value : this.textSize,
+      textColor: data.textColor.present ? data.textColor.value : this.textColor,
+      backgroundMain: data.backgroundMain.present
+          ? data.backgroundMain.value
+          : this.backgroundMain,
+      backgroundSecondary: data.backgroundSecondary.present
+          ? data.backgroundSecondary.value
+          : this.backgroundSecondary,
+      dicePlacement: data.dicePlacement.present
+          ? data.dicePlacement.value
+          : this.dicePlacement,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Setting(')
+          ..write('charID: $charID, ')
+          ..write('textSize: $textSize, ')
+          ..write('textColor: $textColor, ')
+          ..write('backgroundMain: $backgroundMain, ')
+          ..write('backgroundSecondary: $backgroundSecondary, ')
+          ..write('dicePlacement: $dicePlacement')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    charID,
+    textSize,
+    textColor,
+    backgroundMain,
+    backgroundSecondary,
+    dicePlacement,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Setting &&
+          other.charID == this.charID &&
+          other.textSize == this.textSize &&
+          other.textColor == this.textColor &&
+          other.backgroundMain == this.backgroundMain &&
+          other.backgroundSecondary == this.backgroundSecondary &&
+          other.dicePlacement == this.dicePlacement);
+}
+
+class SettingsCompanion extends UpdateCompanion<Setting> {
+  final Value<int> charID;
+  final Value<int> textSize;
+  final Value<int> textColor;
+  final Value<int> backgroundMain;
+  final Value<int> backgroundSecondary;
+  final Value<int> dicePlacement;
+  const SettingsCompanion({
+    this.charID = const Value.absent(),
+    this.textSize = const Value.absent(),
+    this.textColor = const Value.absent(),
+    this.backgroundMain = const Value.absent(),
+    this.backgroundSecondary = const Value.absent(),
+    this.dicePlacement = const Value.absent(),
+  });
+  SettingsCompanion.insert({
+    this.charID = const Value.absent(),
+    this.textSize = const Value.absent(),
+    this.textColor = const Value.absent(),
+    this.backgroundMain = const Value.absent(),
+    this.backgroundSecondary = const Value.absent(),
+    this.dicePlacement = const Value.absent(),
+  });
+  static Insertable<Setting> custom({
+    Expression<int>? charID,
+    Expression<int>? textSize,
+    Expression<int>? textColor,
+    Expression<int>? backgroundMain,
+    Expression<int>? backgroundSecondary,
+    Expression<int>? dicePlacement,
+  }) {
+    return RawValuesInsertable({
+      if (charID != null) 'char_i_d': charID,
+      if (textSize != null) 'text_size': textSize,
+      if (textColor != null) 'text_color': textColor,
+      if (backgroundMain != null) 'background_main': backgroundMain,
+      if (backgroundSecondary != null)
+        'background_secondary': backgroundSecondary,
+      if (dicePlacement != null) 'dice_placement': dicePlacement,
+    });
+  }
+
+  SettingsCompanion copyWith({
+    Value<int>? charID,
+    Value<int>? textSize,
+    Value<int>? textColor,
+    Value<int>? backgroundMain,
+    Value<int>? backgroundSecondary,
+    Value<int>? dicePlacement,
+  }) {
+    return SettingsCompanion(
+      charID: charID ?? this.charID,
+      textSize: textSize ?? this.textSize,
+      textColor: textColor ?? this.textColor,
+      backgroundMain: backgroundMain ?? this.backgroundMain,
+      backgroundSecondary: backgroundSecondary ?? this.backgroundSecondary,
+      dicePlacement: dicePlacement ?? this.dicePlacement,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (charID.present) {
+      map['char_i_d'] = Variable<int>(charID.value);
+    }
+    if (textSize.present) {
+      map['text_size'] = Variable<int>(textSize.value);
+    }
+    if (textColor.present) {
+      map['text_color'] = Variable<int>(textColor.value);
+    }
+    if (backgroundMain.present) {
+      map['background_main'] = Variable<int>(backgroundMain.value);
+    }
+    if (backgroundSecondary.present) {
+      map['background_secondary'] = Variable<int>(backgroundSecondary.value);
+    }
+    if (dicePlacement.present) {
+      map['dice_placement'] = Variable<int>(dicePlacement.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SettingsCompanion(')
+          ..write('charID: $charID, ')
+          ..write('textSize: $textSize, ')
+          ..write('textColor: $textColor, ')
+          ..write('backgroundMain: $backgroundMain, ')
+          ..write('backgroundSecondary: $backgroundSecondary, ')
+          ..write('dicePlacement: $dicePlacement')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CharacterSpellsTable extends CharacterSpells
+    with TableInfo<$CharacterSpellsTable, CharacterSpell> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CharacterSpellsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _charIDMeta = const VerificationMeta('charID');
+  @override
+  late final GeneratedColumn<int> charID = GeneratedColumn<int>(
+    'char_i_d',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _spellIDMeta = const VerificationMeta(
+    'spellID',
+  );
+  @override
+  late final GeneratedColumn<int> spellID = GeneratedColumn<int>(
+    'spell_i_d',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [charID, spellID];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'character_spells';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CharacterSpell> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('char_i_d')) {
+      context.handle(
+        _charIDMeta,
+        charID.isAcceptableOrUnknown(data['char_i_d']!, _charIDMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_charIDMeta);
+    }
+    if (data.containsKey('spell_i_d')) {
+      context.handle(
+        _spellIDMeta,
+        spellID.isAcceptableOrUnknown(data['spell_i_d']!, _spellIDMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_spellIDMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {charID, spellID};
+  @override
+  CharacterSpell map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CharacterSpell(
+      charID: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}char_i_d'],
+      )!,
+      spellID: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}spell_i_d'],
+      )!,
+    );
+  }
+
+  @override
+  $CharacterSpellsTable createAlias(String alias) {
+    return $CharacterSpellsTable(attachedDatabase, alias);
+  }
+}
+
+class CharacterSpell extends DataClass implements Insertable<CharacterSpell> {
+  final int charID;
+  final int spellID;
+  const CharacterSpell({required this.charID, required this.spellID});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['char_i_d'] = Variable<int>(charID);
+    map['spell_i_d'] = Variable<int>(spellID);
+    return map;
+  }
+
+  CharacterSpellsCompanion toCompanion(bool nullToAbsent) {
+    return CharacterSpellsCompanion(
+      charID: Value(charID),
+      spellID: Value(spellID),
+    );
+  }
+
+  factory CharacterSpell.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CharacterSpell(
+      charID: serializer.fromJson<int>(json['charID']),
+      spellID: serializer.fromJson<int>(json['spellID']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'charID': serializer.toJson<int>(charID),
+      'spellID': serializer.toJson<int>(spellID),
+    };
+  }
+
+  CharacterSpell copyWith({int? charID, int? spellID}) => CharacterSpell(
+    charID: charID ?? this.charID,
+    spellID: spellID ?? this.spellID,
+  );
+  CharacterSpell copyWithCompanion(CharacterSpellsCompanion data) {
+    return CharacterSpell(
+      charID: data.charID.present ? data.charID.value : this.charID,
+      spellID: data.spellID.present ? data.spellID.value : this.spellID,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CharacterSpell(')
+          ..write('charID: $charID, ')
+          ..write('spellID: $spellID')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(charID, spellID);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CharacterSpell &&
+          other.charID == this.charID &&
+          other.spellID == this.spellID);
+}
+
+class CharacterSpellsCompanion extends UpdateCompanion<CharacterSpell> {
+  final Value<int> charID;
+  final Value<int> spellID;
+  final Value<int> rowid;
+  const CharacterSpellsCompanion({
+    this.charID = const Value.absent(),
+    this.spellID = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CharacterSpellsCompanion.insert({
+    required int charID,
+    required int spellID,
+    this.rowid = const Value.absent(),
+  }) : charID = Value(charID),
+       spellID = Value(spellID);
+  static Insertable<CharacterSpell> custom({
+    Expression<int>? charID,
+    Expression<int>? spellID,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (charID != null) 'char_i_d': charID,
+      if (spellID != null) 'spell_i_d': spellID,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CharacterSpellsCompanion copyWith({
+    Value<int>? charID,
+    Value<int>? spellID,
+    Value<int>? rowid,
+  }) {
+    return CharacterSpellsCompanion(
+      charID: charID ?? this.charID,
+      spellID: spellID ?? this.spellID,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (charID.present) {
+      map['char_i_d'] = Variable<int>(charID.value);
+    }
+    if (spellID.present) {
+      map['spell_i_d'] = Variable<int>(spellID.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CharacterSpellsCompanion(')
+          ..write('charID: $charID, ')
+          ..write('spellID: $spellID, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CharacterFeaturesTable extends CharacterFeatures
+    with TableInfo<$CharacterFeaturesTable, CharacterFeature> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CharacterFeaturesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _charIDMeta = const VerificationMeta('charID');
+  @override
+  late final GeneratedColumn<int> charID = GeneratedColumn<int>(
+    'char_i_d',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _featureIDMeta = const VerificationMeta(
+    'featureID',
+  );
+  @override
+  late final GeneratedColumn<int> featureID = GeneratedColumn<int>(
+    'feature_i_d',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [charID, featureID];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'character_features';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CharacterFeature> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('char_i_d')) {
+      context.handle(
+        _charIDMeta,
+        charID.isAcceptableOrUnknown(data['char_i_d']!, _charIDMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_charIDMeta);
+    }
+    if (data.containsKey('feature_i_d')) {
+      context.handle(
+        _featureIDMeta,
+        featureID.isAcceptableOrUnknown(data['feature_i_d']!, _featureIDMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_featureIDMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {charID, featureID};
+  @override
+  CharacterFeature map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CharacterFeature(
+      charID: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}char_i_d'],
+      )!,
+      featureID: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}feature_i_d'],
+      )!,
+    );
+  }
+
+  @override
+  $CharacterFeaturesTable createAlias(String alias) {
+    return $CharacterFeaturesTable(attachedDatabase, alias);
+  }
+}
+
+class CharacterFeature extends DataClass
+    implements Insertable<CharacterFeature> {
+  final int charID;
+  final int featureID;
+  const CharacterFeature({required this.charID, required this.featureID});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['char_i_d'] = Variable<int>(charID);
+    map['feature_i_d'] = Variable<int>(featureID);
+    return map;
+  }
+
+  CharacterFeaturesCompanion toCompanion(bool nullToAbsent) {
+    return CharacterFeaturesCompanion(
+      charID: Value(charID),
+      featureID: Value(featureID),
+    );
+  }
+
+  factory CharacterFeature.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CharacterFeature(
+      charID: serializer.fromJson<int>(json['charID']),
+      featureID: serializer.fromJson<int>(json['featureID']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'charID': serializer.toJson<int>(charID),
+      'featureID': serializer.toJson<int>(featureID),
+    };
+  }
+
+  CharacterFeature copyWith({int? charID, int? featureID}) => CharacterFeature(
+    charID: charID ?? this.charID,
+    featureID: featureID ?? this.featureID,
+  );
+  CharacterFeature copyWithCompanion(CharacterFeaturesCompanion data) {
+    return CharacterFeature(
+      charID: data.charID.present ? data.charID.value : this.charID,
+      featureID: data.featureID.present ? data.featureID.value : this.featureID,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CharacterFeature(')
+          ..write('charID: $charID, ')
+          ..write('featureID: $featureID')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(charID, featureID);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CharacterFeature &&
+          other.charID == this.charID &&
+          other.featureID == this.featureID);
+}
+
+class CharacterFeaturesCompanion extends UpdateCompanion<CharacterFeature> {
+  final Value<int> charID;
+  final Value<int> featureID;
+  final Value<int> rowid;
+  const CharacterFeaturesCompanion({
+    this.charID = const Value.absent(),
+    this.featureID = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CharacterFeaturesCompanion.insert({
+    required int charID,
+    required int featureID,
+    this.rowid = const Value.absent(),
+  }) : charID = Value(charID),
+       featureID = Value(featureID);
+  static Insertable<CharacterFeature> custom({
+    Expression<int>? charID,
+    Expression<int>? featureID,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (charID != null) 'char_i_d': charID,
+      if (featureID != null) 'feature_i_d': featureID,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CharacterFeaturesCompanion copyWith({
+    Value<int>? charID,
+    Value<int>? featureID,
+    Value<int>? rowid,
+  }) {
+    return CharacterFeaturesCompanion(
+      charID: charID ?? this.charID,
+      featureID: featureID ?? this.featureID,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (charID.present) {
+      map['char_i_d'] = Variable<int>(charID.value);
+    }
+    if (featureID.present) {
+      map['feature_i_d'] = Variable<int>(featureID.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CharacterFeaturesCompanion(')
+          ..write('charID: $charID, ')
+          ..write('featureID: $featureID, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SpellSlotsTable extends SpellSlots
+    with TableInfo<$SpellSlotsTable, SpellSlot> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SpellSlotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _charIDMeta = const VerificationMeta('charID');
+  @override
+  late final GeneratedColumn<int> charID = GeneratedColumn<int>(
+    'char_i_d',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _maxSlotsMeta = const VerificationMeta(
+    'maxSlots',
+  );
+  @override
+  late final GeneratedColumn<String> maxSlots = GeneratedColumn<String>(
+    'max_slots',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('0,0,0,0,0,0,0,0,0'),
+  );
+  static const VerificationMeta _currentSlotsMeta = const VerificationMeta(
+    'currentSlots',
+  );
+  @override
+  late final GeneratedColumn<String> currentSlots = GeneratedColumn<String>(
+    'current_slots',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('0,0,0,0,0,0,0,0,0'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [charID, maxSlots, currentSlots];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'spell_slots';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SpellSlot> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('char_i_d')) {
+      context.handle(
+        _charIDMeta,
+        charID.isAcceptableOrUnknown(data['char_i_d']!, _charIDMeta),
+      );
+    }
+    if (data.containsKey('max_slots')) {
+      context.handle(
+        _maxSlotsMeta,
+        maxSlots.isAcceptableOrUnknown(data['max_slots']!, _maxSlotsMeta),
+      );
+    }
+    if (data.containsKey('current_slots')) {
+      context.handle(
+        _currentSlotsMeta,
+        currentSlots.isAcceptableOrUnknown(
+          data['current_slots']!,
+          _currentSlotsMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {charID};
+  @override
+  SpellSlot map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SpellSlot(
+      charID: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}char_i_d'],
+      )!,
+      maxSlots: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}max_slots'],
+      )!,
+      currentSlots: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}current_slots'],
+      )!,
+    );
+  }
+
+  @override
+  $SpellSlotsTable createAlias(String alias) {
+    return $SpellSlotsTable(attachedDatabase, alias);
+  }
+}
+
+class SpellSlot extends DataClass implements Insertable<SpellSlot> {
+  final int charID;
+  final String maxSlots;
+  final String currentSlots;
+  const SpellSlot({
+    required this.charID,
+    required this.maxSlots,
+    required this.currentSlots,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['char_i_d'] = Variable<int>(charID);
+    map['max_slots'] = Variable<String>(maxSlots);
+    map['current_slots'] = Variable<String>(currentSlots);
+    return map;
+  }
+
+  SpellSlotsCompanion toCompanion(bool nullToAbsent) {
+    return SpellSlotsCompanion(
+      charID: Value(charID),
+      maxSlots: Value(maxSlots),
+      currentSlots: Value(currentSlots),
+    );
+  }
+
+  factory SpellSlot.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SpellSlot(
+      charID: serializer.fromJson<int>(json['charID']),
+      maxSlots: serializer.fromJson<String>(json['maxSlots']),
+      currentSlots: serializer.fromJson<String>(json['currentSlots']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'charID': serializer.toJson<int>(charID),
+      'maxSlots': serializer.toJson<String>(maxSlots),
+      'currentSlots': serializer.toJson<String>(currentSlots),
+    };
+  }
+
+  SpellSlot copyWith({int? charID, String? maxSlots, String? currentSlots}) =>
+      SpellSlot(
+        charID: charID ?? this.charID,
+        maxSlots: maxSlots ?? this.maxSlots,
+        currentSlots: currentSlots ?? this.currentSlots,
+      );
+  SpellSlot copyWithCompanion(SpellSlotsCompanion data) {
+    return SpellSlot(
+      charID: data.charID.present ? data.charID.value : this.charID,
+      maxSlots: data.maxSlots.present ? data.maxSlots.value : this.maxSlots,
+      currentSlots: data.currentSlots.present
+          ? data.currentSlots.value
+          : this.currentSlots,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SpellSlot(')
+          ..write('charID: $charID, ')
+          ..write('maxSlots: $maxSlots, ')
+          ..write('currentSlots: $currentSlots')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(charID, maxSlots, currentSlots);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SpellSlot &&
+          other.charID == this.charID &&
+          other.maxSlots == this.maxSlots &&
+          other.currentSlots == this.currentSlots);
+}
+
+class SpellSlotsCompanion extends UpdateCompanion<SpellSlot> {
+  final Value<int> charID;
+  final Value<String> maxSlots;
+  final Value<String> currentSlots;
+  const SpellSlotsCompanion({
+    this.charID = const Value.absent(),
+    this.maxSlots = const Value.absent(),
+    this.currentSlots = const Value.absent(),
+  });
+  SpellSlotsCompanion.insert({
+    this.charID = const Value.absent(),
+    this.maxSlots = const Value.absent(),
+    this.currentSlots = const Value.absent(),
+  });
+  static Insertable<SpellSlot> custom({
+    Expression<int>? charID,
+    Expression<String>? maxSlots,
+    Expression<String>? currentSlots,
+  }) {
+    return RawValuesInsertable({
+      if (charID != null) 'char_i_d': charID,
+      if (maxSlots != null) 'max_slots': maxSlots,
+      if (currentSlots != null) 'current_slots': currentSlots,
+    });
+  }
+
+  SpellSlotsCompanion copyWith({
+    Value<int>? charID,
+    Value<String>? maxSlots,
+    Value<String>? currentSlots,
+  }) {
+    return SpellSlotsCompanion(
+      charID: charID ?? this.charID,
+      maxSlots: maxSlots ?? this.maxSlots,
+      currentSlots: currentSlots ?? this.currentSlots,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (charID.present) {
+      map['char_i_d'] = Variable<int>(charID.value);
+    }
+    if (maxSlots.present) {
+      map['max_slots'] = Variable<String>(maxSlots.value);
+    }
+    if (currentSlots.present) {
+      map['current_slots'] = Variable<String>(currentSlots.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SpellSlotsCompanion(')
+          ..write('charID: $charID, ')
+          ..write('maxSlots: $maxSlots, ')
+          ..write('currentSlots: $currentSlots')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4589,6 +6022,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $WeaponsTable weapons = $WeaponsTable(this);
   late final $ArmorsTable armors = $ArmorsTable(this);
   late final $CFeaturesTable cFeatures = $CFeaturesTable(this);
+  late final $DiceRollsTable diceRolls = $DiceRollsTable(this);
+  late final $SettingsTable settings = $SettingsTable(this);
+  late final $CharacterSpellsTable characterSpells = $CharacterSpellsTable(
+    this,
+  );
+  late final $CharacterFeaturesTable characterFeatures =
+      $CharacterFeaturesTable(this);
+  late final $SpellSlotsTable spellSlots = $SpellSlotsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4601,6 +6042,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     weapons,
     armors,
     cFeatures,
+    diceRolls,
+    settings,
+    characterSpells,
+    characterFeatures,
+    spellSlots,
   ];
 }
 
@@ -4629,7 +6075,6 @@ typedef $$CharactersTableCreateCompanionBuilder = CharactersCompanion Function({
   required bool charIntSav,
   required bool charWisSav,
   required bool charChrSav,
-  required String featureList,
   required String skillsList,
   required String inventoryID,
   required String inventoryNum,
@@ -4659,7 +6104,6 @@ typedef $$CharactersTableUpdateCompanionBuilder = CharactersCompanion Function({
   Value<bool> charIntSav,
   Value<bool> charWisSav,
   Value<bool> charChrSav,
-  Value<String> featureList,
   Value<String> skillsList,
   Value<String> inventoryID,
   Value<String> inventoryNum,
@@ -4791,11 +6235,6 @@ class $$CharactersTableFilterComposer
 
   ColumnFilters<bool> get charChrSav => $composableBuilder(
     column: $table.charChrSav,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get featureList => $composableBuilder(
-    column: $table.featureList,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4944,11 +6383,6 @@ class $$CharactersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get featureList => $composableBuilder(
-    column: $table.featureList,
-    builder: (column) => ColumnOrderings(column),
-  );
-
   ColumnOrderings<String> get skillsList => $composableBuilder(
     column: $table.skillsList,
     builder: (column) => ColumnOrderings(column),
@@ -5062,11 +6496,6 @@ class $$CharactersTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<String> get featureList => $composableBuilder(
-    column: $table.featureList,
-    builder: (column) => column,
-  );
-
   GeneratedColumn<String> get skillsList => $composableBuilder(
     column: $table.skillsList,
     builder: (column) => column,
@@ -5138,7 +6567,6 @@ class $$CharactersTableTableManager
                 Value<bool> charIntSav = const Value.absent(),
                 Value<bool> charWisSav = const Value.absent(),
                 Value<bool> charChrSav = const Value.absent(),
-                Value<String> featureList = const Value.absent(),
                 Value<String> skillsList = const Value.absent(),
                 Value<String> inventoryID = const Value.absent(),
                 Value<String> inventoryNum = const Value.absent(),
@@ -5167,7 +6595,6 @@ class $$CharactersTableTableManager
                 charIntSav: charIntSav,
                 charWisSav: charWisSav,
                 charChrSav: charChrSav,
-                featureList: featureList,
                 skillsList: skillsList,
                 inventoryID: inventoryID,
                 inventoryNum: inventoryNum,
@@ -5198,7 +6625,6 @@ class $$CharactersTableTableManager
                 required bool charIntSav,
                 required bool charWisSav,
                 required bool charChrSav,
-                required String featureList,
                 required String skillsList,
                 required String inventoryID,
                 required String inventoryNum,
@@ -5227,7 +6653,6 @@ class $$CharactersTableTableManager
                 charIntSav: charIntSav,
                 charWisSav: charWisSav,
                 charChrSav: charChrSav,
-                featureList: featureList,
                 skillsList: skillsList,
                 inventoryID: inventoryID,
                 inventoryNum: inventoryNum,
@@ -5819,12 +7244,14 @@ typedef $$NotesTableCreateCompanionBuilder = NotesCompanion Function({
   required int charID,
   required String noteTitle,
   required String noteDesc,
+  Value<DateTime> modified,
 });
 typedef $$NotesTableUpdateCompanionBuilder = NotesCompanion Function({
   Value<int> noteID,
   Value<int> charID,
   Value<String> noteTitle,
   Value<String> noteDesc,
+  Value<DateTime> modified,
 });
 
 class $$NotesTableFilterComposer extends Composer<_$AppDatabase, $NotesTable> {
@@ -5852,6 +7279,11 @@ class $$NotesTableFilterComposer extends Composer<_$AppDatabase, $NotesTable> {
 
   ColumnFilters<String> get noteDesc => $composableBuilder(
     column: $table.noteDesc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get modified => $composableBuilder(
+    column: $table.modified,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -5884,6 +7316,11 @@ class $$NotesTableOrderingComposer
     column: $table.noteDesc,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<DateTime> get modified => $composableBuilder(
+    column: $table.modified,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$NotesTableAnnotationComposer
@@ -5906,6 +7343,9 @@ class $$NotesTableAnnotationComposer
 
   GeneratedColumn<String> get noteDesc =>
       $composableBuilder(column: $table.noteDesc, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get modified =>
+      $composableBuilder(column: $table.modified, builder: (column) => column);
 }
 
 class $$NotesTableTableManager
@@ -5940,11 +7380,13 @@ class $$NotesTableTableManager
                 Value<int> charID = const Value.absent(),
                 Value<String> noteTitle = const Value.absent(),
                 Value<String> noteDesc = const Value.absent(),
+                Value<DateTime> modified = const Value.absent(),
               }) => NotesCompanion(
                 noteID: noteID,
                 charID: charID,
                 noteTitle: noteTitle,
                 noteDesc: noteDesc,
+                modified: modified,
               ),
           createCompanionCallback:
               ({
@@ -5952,11 +7394,13 @@ class $$NotesTableTableManager
                 required int charID,
                 required String noteTitle,
                 required String noteDesc,
+                Value<DateTime> modified = const Value.absent(),
               }) => NotesCompanion.insert(
                 noteID: noteID,
                 charID: charID,
                 noteTitle: noteTitle,
                 noteDesc: noteDesc,
+                modified: modified,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -5994,8 +7438,6 @@ typedef $$WeaponsTableCreateCompanionBuilder = WeaponsCompanion Function({
   required String itemName,
   required String itemDescription,
   required int itemCat,
-  required String weaponName,
-  required String weaponDesc,
   required int damageDieSize,
   required int numDice,
   required String damageType,
@@ -6009,8 +7451,6 @@ typedef $$WeaponsTableUpdateCompanionBuilder = WeaponsCompanion Function({
   Value<String> itemName,
   Value<String> itemDescription,
   Value<int> itemCat,
-  Value<String> weaponName,
-  Value<String> weaponDesc,
   Value<int> damageDieSize,
   Value<int> numDice,
   Value<String> damageType,
@@ -6046,16 +7486,6 @@ class $$WeaponsTableFilterComposer
 
   ColumnFilters<int> get itemCat => $composableBuilder(
     column: $table.itemCat,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get weaponName => $composableBuilder(
-    column: $table.weaponName,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get weaponDesc => $composableBuilder(
-    column: $table.weaponDesc,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6124,16 +7554,6 @@ class $$WeaponsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get weaponName => $composableBuilder(
-    column: $table.weaponName,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get weaponDesc => $composableBuilder(
-    column: $table.weaponDesc,
-    builder: (column) => ColumnOrderings(column),
-  );
-
   ColumnOrderings<int> get damageDieSize => $composableBuilder(
     column: $table.damageDieSize,
     builder: (column) => ColumnOrderings(column),
@@ -6192,16 +7612,6 @@ class $$WeaponsTableAnnotationComposer
 
   GeneratedColumn<int> get itemCat =>
       $composableBuilder(column: $table.itemCat, builder: (column) => column);
-
-  GeneratedColumn<String> get weaponName => $composableBuilder(
-    column: $table.weaponName,
-    builder: (column) => column,
-  );
-
-  GeneratedColumn<String> get weaponDesc => $composableBuilder(
-    column: $table.weaponDesc,
-    builder: (column) => column,
-  );
 
   GeneratedColumn<int> get damageDieSize => $composableBuilder(
     column: $table.damageDieSize,
@@ -6267,8 +7677,6 @@ class $$WeaponsTableTableManager
                 Value<String> itemName = const Value.absent(),
                 Value<String> itemDescription = const Value.absent(),
                 Value<int> itemCat = const Value.absent(),
-                Value<String> weaponName = const Value.absent(),
-                Value<String> weaponDesc = const Value.absent(),
                 Value<int> damageDieSize = const Value.absent(),
                 Value<int> numDice = const Value.absent(),
                 Value<String> damageType = const Value.absent(),
@@ -6281,8 +7689,6 @@ class $$WeaponsTableTableManager
                 itemName: itemName,
                 itemDescription: itemDescription,
                 itemCat: itemCat,
-                weaponName: weaponName,
-                weaponDesc: weaponDesc,
                 damageDieSize: damageDieSize,
                 numDice: numDice,
                 damageType: damageType,
@@ -6297,8 +7703,6 @@ class $$WeaponsTableTableManager
                 required String itemName,
                 required String itemDescription,
                 required int itemCat,
-                required String weaponName,
-                required String weaponDesc,
                 required int damageDieSize,
                 required int numDice,
                 required String damageType,
@@ -6311,8 +7715,6 @@ class $$WeaponsTableTableManager
                 itemName: itemName,
                 itemDescription: itemDescription,
                 itemCat: itemCat,
-                weaponName: weaponName,
-                weaponDesc: weaponDesc,
                 damageDieSize: damageDieSize,
                 numDice: numDice,
                 damageType: damageType,
@@ -6805,6 +8207,944 @@ typedef $$CFeaturesTableProcessedTableManager =
       CFeature,
       PrefetchHooks Function()
     >;
+typedef $$DiceRollsTableCreateCompanionBuilder = DiceRollsCompanion Function({
+  Value<int> rollID,
+  required int charID,
+  required String dice,
+  required String results,
+  Value<int> modifier,
+  required int total,
+  Value<DateTime> rolledAt,
+});
+typedef $$DiceRollsTableUpdateCompanionBuilder = DiceRollsCompanion Function({
+  Value<int> rollID,
+  Value<int> charID,
+  Value<String> dice,
+  Value<String> results,
+  Value<int> modifier,
+  Value<int> total,
+  Value<DateTime> rolledAt,
+});
+
+class $$DiceRollsTableFilterComposer
+    extends Composer<_$AppDatabase, $DiceRollsTable> {
+  $$DiceRollsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get rollID => $composableBuilder(
+    column: $table.rollID,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get charID => $composableBuilder(
+    column: $table.charID,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dice => $composableBuilder(
+    column: $table.dice,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get results => $composableBuilder(
+    column: $table.results,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get modifier => $composableBuilder(
+    column: $table.modifier,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get total => $composableBuilder(
+    column: $table.total,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get rolledAt => $composableBuilder(
+    column: $table.rolledAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DiceRollsTableOrderingComposer
+    extends Composer<_$AppDatabase, $DiceRollsTable> {
+  $$DiceRollsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get rollID => $composableBuilder(
+    column: $table.rollID,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get charID => $composableBuilder(
+    column: $table.charID,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dice => $composableBuilder(
+    column: $table.dice,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get results => $composableBuilder(
+    column: $table.results,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get modifier => $composableBuilder(
+    column: $table.modifier,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get total => $composableBuilder(
+    column: $table.total,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get rolledAt => $composableBuilder(
+    column: $table.rolledAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DiceRollsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DiceRollsTable> {
+  $$DiceRollsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get rollID =>
+      $composableBuilder(column: $table.rollID, builder: (column) => column);
+
+  GeneratedColumn<int> get charID =>
+      $composableBuilder(column: $table.charID, builder: (column) => column);
+
+  GeneratedColumn<String> get dice =>
+      $composableBuilder(column: $table.dice, builder: (column) => column);
+
+  GeneratedColumn<String> get results =>
+      $composableBuilder(column: $table.results, builder: (column) => column);
+
+  GeneratedColumn<int> get modifier =>
+      $composableBuilder(column: $table.modifier, builder: (column) => column);
+
+  GeneratedColumn<int> get total =>
+      $composableBuilder(column: $table.total, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get rolledAt =>
+      $composableBuilder(column: $table.rolledAt, builder: (column) => column);
+}
+
+class $$DiceRollsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DiceRollsTable,
+          DiceRoll,
+          $$DiceRollsTableFilterComposer,
+          $$DiceRollsTableOrderingComposer,
+          $$DiceRollsTableAnnotationComposer,
+          $$DiceRollsTableCreateCompanionBuilder,
+          $$DiceRollsTableUpdateCompanionBuilder,
+          (DiceRoll, BaseReferences<_$AppDatabase, $DiceRollsTable, DiceRoll>),
+          DiceRoll,
+          PrefetchHooks Function()
+        > {
+  $$DiceRollsTableTableManager(_$AppDatabase db, $DiceRollsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DiceRollsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DiceRollsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DiceRollsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> rollID = const Value.absent(),
+                Value<int> charID = const Value.absent(),
+                Value<String> dice = const Value.absent(),
+                Value<String> results = const Value.absent(),
+                Value<int> modifier = const Value.absent(),
+                Value<int> total = const Value.absent(),
+                Value<DateTime> rolledAt = const Value.absent(),
+              }) => DiceRollsCompanion(
+                rollID: rollID,
+                charID: charID,
+                dice: dice,
+                results: results,
+                modifier: modifier,
+                total: total,
+                rolledAt: rolledAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> rollID = const Value.absent(),
+                required int charID,
+                required String dice,
+                required String results,
+                Value<int> modifier = const Value.absent(),
+                required int total,
+                Value<DateTime> rolledAt = const Value.absent(),
+              }) => DiceRollsCompanion.insert(
+                rollID: rollID,
+                charID: charID,
+                dice: dice,
+                results: results,
+                modifier: modifier,
+                total: total,
+                rolledAt: rolledAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DiceRollsTable, DiceRoll>(table),
+                  BaseReferences<_$AppDatabase, $DiceRollsTable, DiceRoll>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DiceRollsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DiceRollsTable,
+      DiceRoll,
+      $$DiceRollsTableFilterComposer,
+      $$DiceRollsTableOrderingComposer,
+      $$DiceRollsTableAnnotationComposer,
+      $$DiceRollsTableCreateCompanionBuilder,
+      $$DiceRollsTableUpdateCompanionBuilder,
+      (DiceRoll, BaseReferences<_$AppDatabase, $DiceRollsTable, DiceRoll>),
+      DiceRoll,
+      PrefetchHooks Function()
+    >;
+typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
+  Value<int> charID,
+  Value<int> textSize,
+  Value<int> textColor,
+  Value<int> backgroundMain,
+  Value<int> backgroundSecondary,
+  Value<int> dicePlacement,
+});
+typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
+  Value<int> charID,
+  Value<int> textSize,
+  Value<int> textColor,
+  Value<int> backgroundMain,
+  Value<int> backgroundSecondary,
+  Value<int> dicePlacement,
+});
+
+class $$SettingsTableFilterComposer
+    extends Composer<_$AppDatabase, $SettingsTable> {
+  $$SettingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get charID => $composableBuilder(
+    column: $table.charID,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get textSize => $composableBuilder(
+    column: $table.textSize,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get textColor => $composableBuilder(
+    column: $table.textColor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get backgroundMain => $composableBuilder(
+    column: $table.backgroundMain,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get backgroundSecondary => $composableBuilder(
+    column: $table.backgroundSecondary,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dicePlacement => $composableBuilder(
+    column: $table.dicePlacement,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SettingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SettingsTable> {
+  $$SettingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get charID => $composableBuilder(
+    column: $table.charID,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get textSize => $composableBuilder(
+    column: $table.textSize,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get textColor => $composableBuilder(
+    column: $table.textColor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get backgroundMain => $composableBuilder(
+    column: $table.backgroundMain,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get backgroundSecondary => $composableBuilder(
+    column: $table.backgroundSecondary,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get dicePlacement => $composableBuilder(
+    column: $table.dicePlacement,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SettingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SettingsTable> {
+  $$SettingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get charID =>
+      $composableBuilder(column: $table.charID, builder: (column) => column);
+
+  GeneratedColumn<int> get textSize =>
+      $composableBuilder(column: $table.textSize, builder: (column) => column);
+
+  GeneratedColumn<int> get textColor =>
+      $composableBuilder(column: $table.textColor, builder: (column) => column);
+
+  GeneratedColumn<int> get backgroundMain => $composableBuilder(
+    column: $table.backgroundMain,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get backgroundSecondary => $composableBuilder(
+    column: $table.backgroundSecondary,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get dicePlacement => $composableBuilder(
+    column: $table.dicePlacement,
+    builder: (column) => column,
+  );
+}
+
+class $$SettingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SettingsTable,
+          Setting,
+          $$SettingsTableFilterComposer,
+          $$SettingsTableOrderingComposer,
+          $$SettingsTableAnnotationComposer,
+          $$SettingsTableCreateCompanionBuilder,
+          $$SettingsTableUpdateCompanionBuilder,
+          (Setting, BaseReferences<_$AppDatabase, $SettingsTable, Setting>),
+          Setting,
+          PrefetchHooks Function()
+        > {
+  $$SettingsTableTableManager(_$AppDatabase db, $SettingsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SettingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SettingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SettingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> charID = const Value.absent(),
+                Value<int> textSize = const Value.absent(),
+                Value<int> textColor = const Value.absent(),
+                Value<int> backgroundMain = const Value.absent(),
+                Value<int> backgroundSecondary = const Value.absent(),
+                Value<int> dicePlacement = const Value.absent(),
+              }) => SettingsCompanion(
+                charID: charID,
+                textSize: textSize,
+                textColor: textColor,
+                backgroundMain: backgroundMain,
+                backgroundSecondary: backgroundSecondary,
+                dicePlacement: dicePlacement,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> charID = const Value.absent(),
+                Value<int> textSize = const Value.absent(),
+                Value<int> textColor = const Value.absent(),
+                Value<int> backgroundMain = const Value.absent(),
+                Value<int> backgroundSecondary = const Value.absent(),
+                Value<int> dicePlacement = const Value.absent(),
+              }) => SettingsCompanion.insert(
+                charID: charID,
+                textSize: textSize,
+                textColor: textColor,
+                backgroundMain: backgroundMain,
+                backgroundSecondary: backgroundSecondary,
+                dicePlacement: dicePlacement,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SettingsTable, Setting>(table),
+                  BaseReferences<_$AppDatabase, $SettingsTable, Setting>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SettingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SettingsTable,
+      Setting,
+      $$SettingsTableFilterComposer,
+      $$SettingsTableOrderingComposer,
+      $$SettingsTableAnnotationComposer,
+      $$SettingsTableCreateCompanionBuilder,
+      $$SettingsTableUpdateCompanionBuilder,
+      (Setting, BaseReferences<_$AppDatabase, $SettingsTable, Setting>),
+      Setting,
+      PrefetchHooks Function()
+    >;
+typedef $$CharacterSpellsTableCreateCompanionBuilder =
+    CharacterSpellsCompanion Function({
+      required int charID,
+      required int spellID,
+      Value<int> rowid,
+    });
+typedef $$CharacterSpellsTableUpdateCompanionBuilder =
+    CharacterSpellsCompanion Function({
+      Value<int> charID,
+      Value<int> spellID,
+      Value<int> rowid,
+    });
+
+class $$CharacterSpellsTableFilterComposer
+    extends Composer<_$AppDatabase, $CharacterSpellsTable> {
+  $$CharacterSpellsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get charID => $composableBuilder(
+    column: $table.charID,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get spellID => $composableBuilder(
+    column: $table.spellID,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CharacterSpellsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CharacterSpellsTable> {
+  $$CharacterSpellsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get charID => $composableBuilder(
+    column: $table.charID,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get spellID => $composableBuilder(
+    column: $table.spellID,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CharacterSpellsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CharacterSpellsTable> {
+  $$CharacterSpellsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get charID =>
+      $composableBuilder(column: $table.charID, builder: (column) => column);
+
+  GeneratedColumn<int> get spellID =>
+      $composableBuilder(column: $table.spellID, builder: (column) => column);
+}
+
+class $$CharacterSpellsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CharacterSpellsTable,
+          CharacterSpell,
+          $$CharacterSpellsTableFilterComposer,
+          $$CharacterSpellsTableOrderingComposer,
+          $$CharacterSpellsTableAnnotationComposer,
+          $$CharacterSpellsTableCreateCompanionBuilder,
+          $$CharacterSpellsTableUpdateCompanionBuilder,
+          (
+            CharacterSpell,
+            BaseReferences<
+              _$AppDatabase,
+              $CharacterSpellsTable,
+              CharacterSpell
+            >,
+          ),
+          CharacterSpell,
+          PrefetchHooks Function()
+        > {
+  $$CharacterSpellsTableTableManager(
+    _$AppDatabase db,
+    $CharacterSpellsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CharacterSpellsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CharacterSpellsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CharacterSpellsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> charID = const Value.absent(),
+                Value<int> spellID = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CharacterSpellsCompanion(
+                charID: charID,
+                spellID: spellID,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int charID,
+                required int spellID,
+                Value<int> rowid = const Value.absent(),
+              }) => CharacterSpellsCompanion.insert(
+                charID: charID,
+                spellID: spellID,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CharacterSpellsTable, CharacterSpell>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CharacterSpellsTable,
+                    CharacterSpell
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CharacterSpellsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CharacterSpellsTable,
+      CharacterSpell,
+      $$CharacterSpellsTableFilterComposer,
+      $$CharacterSpellsTableOrderingComposer,
+      $$CharacterSpellsTableAnnotationComposer,
+      $$CharacterSpellsTableCreateCompanionBuilder,
+      $$CharacterSpellsTableUpdateCompanionBuilder,
+      (
+        CharacterSpell,
+        BaseReferences<_$AppDatabase, $CharacterSpellsTable, CharacterSpell>,
+      ),
+      CharacterSpell,
+      PrefetchHooks Function()
+    >;
+typedef $$CharacterFeaturesTableCreateCompanionBuilder =
+    CharacterFeaturesCompanion Function({
+      required int charID,
+      required int featureID,
+      Value<int> rowid,
+    });
+typedef $$CharacterFeaturesTableUpdateCompanionBuilder =
+    CharacterFeaturesCompanion Function({
+      Value<int> charID,
+      Value<int> featureID,
+      Value<int> rowid,
+    });
+
+class $$CharacterFeaturesTableFilterComposer
+    extends Composer<_$AppDatabase, $CharacterFeaturesTable> {
+  $$CharacterFeaturesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get charID => $composableBuilder(
+    column: $table.charID,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get featureID => $composableBuilder(
+    column: $table.featureID,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CharacterFeaturesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CharacterFeaturesTable> {
+  $$CharacterFeaturesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get charID => $composableBuilder(
+    column: $table.charID,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get featureID => $composableBuilder(
+    column: $table.featureID,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CharacterFeaturesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CharacterFeaturesTable> {
+  $$CharacterFeaturesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get charID =>
+      $composableBuilder(column: $table.charID, builder: (column) => column);
+
+  GeneratedColumn<int> get featureID =>
+      $composableBuilder(column: $table.featureID, builder: (column) => column);
+}
+
+class $$CharacterFeaturesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CharacterFeaturesTable,
+          CharacterFeature,
+          $$CharacterFeaturesTableFilterComposer,
+          $$CharacterFeaturesTableOrderingComposer,
+          $$CharacterFeaturesTableAnnotationComposer,
+          $$CharacterFeaturesTableCreateCompanionBuilder,
+          $$CharacterFeaturesTableUpdateCompanionBuilder,
+          (
+            CharacterFeature,
+            BaseReferences<
+              _$AppDatabase,
+              $CharacterFeaturesTable,
+              CharacterFeature
+            >,
+          ),
+          CharacterFeature,
+          PrefetchHooks Function()
+        > {
+  $$CharacterFeaturesTableTableManager(
+    _$AppDatabase db,
+    $CharacterFeaturesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CharacterFeaturesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CharacterFeaturesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CharacterFeaturesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> charID = const Value.absent(),
+                Value<int> featureID = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CharacterFeaturesCompanion(
+                charID: charID,
+                featureID: featureID,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int charID,
+                required int featureID,
+                Value<int> rowid = const Value.absent(),
+              }) => CharacterFeaturesCompanion.insert(
+                charID: charID,
+                featureID: featureID,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CharacterFeaturesTable, CharacterFeature>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CharacterFeaturesTable,
+                    CharacterFeature
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CharacterFeaturesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CharacterFeaturesTable,
+      CharacterFeature,
+      $$CharacterFeaturesTableFilterComposer,
+      $$CharacterFeaturesTableOrderingComposer,
+      $$CharacterFeaturesTableAnnotationComposer,
+      $$CharacterFeaturesTableCreateCompanionBuilder,
+      $$CharacterFeaturesTableUpdateCompanionBuilder,
+      (
+        CharacterFeature,
+        BaseReferences<
+          _$AppDatabase,
+          $CharacterFeaturesTable,
+          CharacterFeature
+        >,
+      ),
+      CharacterFeature,
+      PrefetchHooks Function()
+    >;
+typedef $$SpellSlotsTableCreateCompanionBuilder = SpellSlotsCompanion Function({
+  Value<int> charID,
+  Value<String> maxSlots,
+  Value<String> currentSlots,
+});
+typedef $$SpellSlotsTableUpdateCompanionBuilder = SpellSlotsCompanion Function({
+  Value<int> charID,
+  Value<String> maxSlots,
+  Value<String> currentSlots,
+});
+
+class $$SpellSlotsTableFilterComposer
+    extends Composer<_$AppDatabase, $SpellSlotsTable> {
+  $$SpellSlotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get charID => $composableBuilder(
+    column: $table.charID,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get maxSlots => $composableBuilder(
+    column: $table.maxSlots,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currentSlots => $composableBuilder(
+    column: $table.currentSlots,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SpellSlotsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SpellSlotsTable> {
+  $$SpellSlotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get charID => $composableBuilder(
+    column: $table.charID,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get maxSlots => $composableBuilder(
+    column: $table.maxSlots,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currentSlots => $composableBuilder(
+    column: $table.currentSlots,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SpellSlotsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SpellSlotsTable> {
+  $$SpellSlotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get charID =>
+      $composableBuilder(column: $table.charID, builder: (column) => column);
+
+  GeneratedColumn<String> get maxSlots =>
+      $composableBuilder(column: $table.maxSlots, builder: (column) => column);
+
+  GeneratedColumn<String> get currentSlots => $composableBuilder(
+    column: $table.currentSlots,
+    builder: (column) => column,
+  );
+}
+
+class $$SpellSlotsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SpellSlotsTable,
+          SpellSlot,
+          $$SpellSlotsTableFilterComposer,
+          $$SpellSlotsTableOrderingComposer,
+          $$SpellSlotsTableAnnotationComposer,
+          $$SpellSlotsTableCreateCompanionBuilder,
+          $$SpellSlotsTableUpdateCompanionBuilder,
+          (
+            SpellSlot,
+            BaseReferences<_$AppDatabase, $SpellSlotsTable, SpellSlot>,
+          ),
+          SpellSlot,
+          PrefetchHooks Function()
+        > {
+  $$SpellSlotsTableTableManager(_$AppDatabase db, $SpellSlotsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SpellSlotsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SpellSlotsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SpellSlotsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> charID = const Value.absent(),
+                Value<String> maxSlots = const Value.absent(),
+                Value<String> currentSlots = const Value.absent(),
+              }) => SpellSlotsCompanion(
+                charID: charID,
+                maxSlots: maxSlots,
+                currentSlots: currentSlots,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> charID = const Value.absent(),
+                Value<String> maxSlots = const Value.absent(),
+                Value<String> currentSlots = const Value.absent(),
+              }) => SpellSlotsCompanion.insert(
+                charID: charID,
+                maxSlots: maxSlots,
+                currentSlots: currentSlots,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SpellSlotsTable, SpellSlot>(table),
+                  BaseReferences<_$AppDatabase, $SpellSlotsTable, SpellSlot>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SpellSlotsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SpellSlotsTable,
+      SpellSlot,
+      $$SpellSlotsTableFilterComposer,
+      $$SpellSlotsTableOrderingComposer,
+      $$SpellSlotsTableAnnotationComposer,
+      $$SpellSlotsTableCreateCompanionBuilder,
+      $$SpellSlotsTableUpdateCompanionBuilder,
+      (SpellSlot, BaseReferences<_$AppDatabase, $SpellSlotsTable, SpellSlot>),
+      SpellSlot,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6823,4 +9163,14 @@ class $AppDatabaseManager {
       $$ArmorsTableTableManager(_db, _db.armors);
   $$CFeaturesTableTableManager get cFeatures =>
       $$CFeaturesTableTableManager(_db, _db.cFeatures);
+  $$DiceRollsTableTableManager get diceRolls =>
+      $$DiceRollsTableTableManager(_db, _db.diceRolls);
+  $$SettingsTableTableManager get settings =>
+      $$SettingsTableTableManager(_db, _db.settings);
+  $$CharacterSpellsTableTableManager get characterSpells =>
+      $$CharacterSpellsTableTableManager(_db, _db.characterSpells);
+  $$CharacterFeaturesTableTableManager get characterFeatures =>
+      $$CharacterFeaturesTableTableManager(_db, _db.characterFeatures);
+  $$SpellSlotsTableTableManager get spellSlots =>
+      $$SpellSlotsTableTableManager(_db, _db.spellSlots);
 }
