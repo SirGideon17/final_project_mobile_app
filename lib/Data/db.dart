@@ -39,7 +39,6 @@ class Characters extends Table {
 
   // Missing skills, features, and inventory
 
-  // TextColumn get featureList => text()();
   TextColumn get skillsList => text()();
   TextColumn get inventoryID => text()();
   TextColumn get inventoryNum => text()();
