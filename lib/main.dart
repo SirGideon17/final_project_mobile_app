@@ -2,19 +2,20 @@ import 'package:final_project/Data/db.dart';
 import 'package:final_project/Routing.dart';
 import 'package:flutter/material.dart';
 import 'package:final_project/Data/app_scope.dart';
+import 'package:final_project/ui/core/app_theme.dart';
 import 'package:final_project/ui/core/Pages/MainScaffold.dart';
 
 void main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
 
-  final database = AppDatabase();
+  final state = AppState(AppDatabase());
 
-  // await database
-  //   .into(database.characters).
+  // TEMPORARY: loads character 1 so you can test before the intro screen exists.
+  await state.selectCharacter(1);
 
   runApp(AppScope(
-    state: AppState(AppDatabase()),
+    state: state,
     child: const MyApp(),
   ));
 }
@@ -22,30 +23,21 @@ void main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Final Project',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+    final settings = AppScope.of(context).settings;
+    return ValueListenableBuilder<Setting>(
+      valueListenable: settings,
+      builder: (context, s, _) => MaterialApp.router(
+        title: 'Fantasy Character Vault',
+        theme: buildTheme(s),
+        routerConfig: router,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(s.textSize / 100)),
+          child: MainScaffold(),
+        ),
       ),
-      routerConfig: router,
     );
   }
 }

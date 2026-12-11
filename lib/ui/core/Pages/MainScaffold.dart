@@ -35,7 +35,7 @@ class MainScaffoldState extends State<MainScaffold> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         actions: [
           IconButton(onPressed: () {
-            GoRouter.of(context).push("SettingsPage");
+            GoRouter.of(context).push("/SettingsPage");
           },
               icon: Icon(Icons.settings)),
         ],
