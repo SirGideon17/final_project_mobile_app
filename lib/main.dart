@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget {
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context)
               .copyWith(textScaler: TextScaler.linear(s.textSize / 100)),
-          child: MainScaffold(),
+          child: child!,
         ),
       ),
     );

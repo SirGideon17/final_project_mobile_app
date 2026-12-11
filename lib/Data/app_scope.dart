@@ -21,7 +21,7 @@ class AppState {
   Future<void> selectCharacter(int charID) async {
     currentCharId.value = charID;
     await db.into(db.settings).insert(
-      SettingsCompanion.insert(charID: charID as Value<int>),
+      SettingsCompanion.insert(charID: Value(charID)),
       mode: InsertMode.insertOrIgnore,
     );
     settings.value = await (db.select(db.settings)
