@@ -41,6 +41,7 @@ dependencies:
   sensors_plus: ^7.1.1
   dart_dice_parser: ^7.1.1
   audioplayers: ^6.8.1
+  flutter_svg: ^2.0.10
 
 dev_dependencies:
   flutter_test:

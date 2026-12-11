@@ -110,6 +110,31 @@ class SettingsPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
 
+                    // Shake sensitivity
+                    const Text('Shake sensitivity'),
+                    Slider(
+                      value: s.shakeThreshold.toDouble(),
+                      min: 3,
+                      max: 15,
+                      divisions: 12,
+                      label: '${s.shakeThreshold}',
+                      onChanged: (v) => app.settings.value =
+                          s.copyWith(shakeThreshold: v.round()),
+                      onChangeEnd: (_) => app.saveSettings(),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text('Very sensitive'),
+                          Text('Not sensitive'),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+
+
                     // Text color
                     const Text('Text color'),
                     const SizedBox(height: 8),

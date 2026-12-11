@@ -136,6 +136,9 @@ class Settings extends Table {
   IntColumn get backgroundMain => integer().withDefault(const Constant(0xFF000000))();
   IntColumn get backgroundSecondary => integer().withDefault(const Constant(0xFFF44336))();
   IntColumn get dicePlacement => integer().withDefault(const Constant(1))(); // 1 left, 2 right
+  IntColumn get shakeThreshold => integer().withDefault(const Constant(6))();
+
+
   @override
   Set<Column> get primaryKey => {charID};
 }
@@ -174,7 +177,17 @@ class AppDatabase extends _$AppDatabase {
 
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(settings, settings.shakeThreshold);
+      }
+    },
+  );
 
 
 

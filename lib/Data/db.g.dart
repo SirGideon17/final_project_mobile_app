@@ -4990,6 +4990,18 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
     requiredDuringInsert: false,
     defaultValue: const Constant(1),
   );
+  static const VerificationMeta _shakeThresholdMeta = const VerificationMeta(
+    'shakeThreshold',
+  );
+  @override
+  late final GeneratedColumn<int> shakeThreshold = GeneratedColumn<int>(
+    'shake_threshold',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(6),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     charID,
@@ -4998,6 +5010,7 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
     backgroundMain,
     backgroundSecondary,
     dicePlacement,
+    shakeThreshold,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5056,6 +5069,15 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
         ),
       );
     }
+    if (data.containsKey('shake_threshold')) {
+      context.handle(
+        _shakeThresholdMeta,
+        shakeThreshold.isAcceptableOrUnknown(
+          data['shake_threshold']!,
+          _shakeThresholdMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -5089,6 +5111,10 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
         DriftSqlType.int,
         data['${effectivePrefix}dice_placement'],
       )!,
+      shakeThreshold: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}shake_threshold'],
+      )!,
     );
   }
 
@@ -5105,6 +5131,7 @@ class Setting extends DataClass implements Insertable<Setting> {
   final int backgroundMain;
   final int backgroundSecondary;
   final int dicePlacement;
+  final int shakeThreshold;
   const Setting({
     required this.charID,
     required this.textSize,
@@ -5112,6 +5139,7 @@ class Setting extends DataClass implements Insertable<Setting> {
     required this.backgroundMain,
     required this.backgroundSecondary,
     required this.dicePlacement,
+    required this.shakeThreshold,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5122,6 +5150,7 @@ class Setting extends DataClass implements Insertable<Setting> {
     map['background_main'] = Variable<int>(backgroundMain);
     map['background_secondary'] = Variable<int>(backgroundSecondary);
     map['dice_placement'] = Variable<int>(dicePlacement);
+    map['shake_threshold'] = Variable<int>(shakeThreshold);
     return map;
   }
 
@@ -5133,6 +5162,7 @@ class Setting extends DataClass implements Insertable<Setting> {
       backgroundMain: Value(backgroundMain),
       backgroundSecondary: Value(backgroundSecondary),
       dicePlacement: Value(dicePlacement),
+      shakeThreshold: Value(shakeThreshold),
     );
   }
 
@@ -5150,6 +5180,7 @@ class Setting extends DataClass implements Insertable<Setting> {
         json['backgroundSecondary'],
       ),
       dicePlacement: serializer.fromJson<int>(json['dicePlacement']),
+      shakeThreshold: serializer.fromJson<int>(json['shakeThreshold']),
     );
   }
   @override
@@ -5162,6 +5193,7 @@ class Setting extends DataClass implements Insertable<Setting> {
       'backgroundMain': serializer.toJson<int>(backgroundMain),
       'backgroundSecondary': serializer.toJson<int>(backgroundSecondary),
       'dicePlacement': serializer.toJson<int>(dicePlacement),
+      'shakeThreshold': serializer.toJson<int>(shakeThreshold),
     };
   }
 
@@ -5172,6 +5204,7 @@ class Setting extends DataClass implements Insertable<Setting> {
     int? backgroundMain,
     int? backgroundSecondary,
     int? dicePlacement,
+    int? shakeThreshold,
   }) => Setting(
     charID: charID ?? this.charID,
     textSize: textSize ?? this.textSize,
@@ -5179,6 +5212,7 @@ class Setting extends DataClass implements Insertable<Setting> {
     backgroundMain: backgroundMain ?? this.backgroundMain,
     backgroundSecondary: backgroundSecondary ?? this.backgroundSecondary,
     dicePlacement: dicePlacement ?? this.dicePlacement,
+    shakeThreshold: shakeThreshold ?? this.shakeThreshold,
   );
   Setting copyWithCompanion(SettingsCompanion data) {
     return Setting(
@@ -5194,6 +5228,9 @@ class Setting extends DataClass implements Insertable<Setting> {
       dicePlacement: data.dicePlacement.present
           ? data.dicePlacement.value
           : this.dicePlacement,
+      shakeThreshold: data.shakeThreshold.present
+          ? data.shakeThreshold.value
+          : this.shakeThreshold,
     );
   }
 
@@ -5205,7 +5242,8 @@ class Setting extends DataClass implements Insertable<Setting> {
           ..write('textColor: $textColor, ')
           ..write('backgroundMain: $backgroundMain, ')
           ..write('backgroundSecondary: $backgroundSecondary, ')
-          ..write('dicePlacement: $dicePlacement')
+          ..write('dicePlacement: $dicePlacement, ')
+          ..write('shakeThreshold: $shakeThreshold')
           ..write(')'))
         .toString();
   }
@@ -5218,6 +5256,7 @@ class Setting extends DataClass implements Insertable<Setting> {
     backgroundMain,
     backgroundSecondary,
     dicePlacement,
+    shakeThreshold,
   );
   @override
   bool operator ==(Object other) =>
@@ -5228,7 +5267,8 @@ class Setting extends DataClass implements Insertable<Setting> {
           other.textColor == this.textColor &&
           other.backgroundMain == this.backgroundMain &&
           other.backgroundSecondary == this.backgroundSecondary &&
-          other.dicePlacement == this.dicePlacement);
+          other.dicePlacement == this.dicePlacement &&
+          other.shakeThreshold == this.shakeThreshold);
 }
 
 class SettingsCompanion extends UpdateCompanion<Setting> {
@@ -5238,6 +5278,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
   final Value<int> backgroundMain;
   final Value<int> backgroundSecondary;
   final Value<int> dicePlacement;
+  final Value<int> shakeThreshold;
   const SettingsCompanion({
     this.charID = const Value.absent(),
     this.textSize = const Value.absent(),
@@ -5245,6 +5286,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     this.backgroundMain = const Value.absent(),
     this.backgroundSecondary = const Value.absent(),
     this.dicePlacement = const Value.absent(),
+    this.shakeThreshold = const Value.absent(),
   });
   SettingsCompanion.insert({
     this.charID = const Value.absent(),
@@ -5253,6 +5295,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     this.backgroundMain = const Value.absent(),
     this.backgroundSecondary = const Value.absent(),
     this.dicePlacement = const Value.absent(),
+    this.shakeThreshold = const Value.absent(),
   });
   static Insertable<Setting> custom({
     Expression<int>? charID,
@@ -5261,6 +5304,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     Expression<int>? backgroundMain,
     Expression<int>? backgroundSecondary,
     Expression<int>? dicePlacement,
+    Expression<int>? shakeThreshold,
   }) {
     return RawValuesInsertable({
       if (charID != null) 'char_i_d': charID,
@@ -5270,6 +5314,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
       if (backgroundSecondary != null)
         'background_secondary': backgroundSecondary,
       if (dicePlacement != null) 'dice_placement': dicePlacement,
+      if (shakeThreshold != null) 'shake_threshold': shakeThreshold,
     });
   }
 
@@ -5280,6 +5325,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     Value<int>? backgroundMain,
     Value<int>? backgroundSecondary,
     Value<int>? dicePlacement,
+    Value<int>? shakeThreshold,
   }) {
     return SettingsCompanion(
       charID: charID ?? this.charID,
@@ -5288,6 +5334,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
       backgroundMain: backgroundMain ?? this.backgroundMain,
       backgroundSecondary: backgroundSecondary ?? this.backgroundSecondary,
       dicePlacement: dicePlacement ?? this.dicePlacement,
+      shakeThreshold: shakeThreshold ?? this.shakeThreshold,
     );
   }
 
@@ -5312,6 +5359,9 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     if (dicePlacement.present) {
       map['dice_placement'] = Variable<int>(dicePlacement.value);
     }
+    if (shakeThreshold.present) {
+      map['shake_threshold'] = Variable<int>(shakeThreshold.value);
+    }
     return map;
   }
 
@@ -5323,7 +5373,8 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
           ..write('textColor: $textColor, ')
           ..write('backgroundMain: $backgroundMain, ')
           ..write('backgroundSecondary: $backgroundSecondary, ')
-          ..write('dicePlacement: $dicePlacement')
+          ..write('dicePlacement: $dicePlacement, ')
+          ..write('shakeThreshold: $shakeThreshold')
           ..write(')'))
         .toString();
   }
@@ -8447,6 +8498,7 @@ typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
   Value<int> backgroundMain,
   Value<int> backgroundSecondary,
   Value<int> dicePlacement,
+  Value<int> shakeThreshold,
 });
 typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
   Value<int> charID,
@@ -8455,6 +8507,7 @@ typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
   Value<int> backgroundMain,
   Value<int> backgroundSecondary,
   Value<int> dicePlacement,
+  Value<int> shakeThreshold,
 });
 
 class $$SettingsTableFilterComposer
@@ -8493,6 +8546,11 @@ class $$SettingsTableFilterComposer
 
   ColumnFilters<int> get dicePlacement => $composableBuilder(
     column: $table.dicePlacement,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get shakeThreshold => $composableBuilder(
+    column: $table.shakeThreshold,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -8535,6 +8593,11 @@ class $$SettingsTableOrderingComposer
     column: $table.dicePlacement,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get shakeThreshold => $composableBuilder(
+    column: $table.shakeThreshold,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettingsTableAnnotationComposer
@@ -8567,6 +8630,11 @@ class $$SettingsTableAnnotationComposer
 
   GeneratedColumn<int> get dicePlacement => $composableBuilder(
     column: $table.dicePlacement,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get shakeThreshold => $composableBuilder(
+    column: $table.shakeThreshold,
     builder: (column) => column,
   );
 }
@@ -8605,6 +8673,7 @@ class $$SettingsTableTableManager
                 Value<int> backgroundMain = const Value.absent(),
                 Value<int> backgroundSecondary = const Value.absent(),
                 Value<int> dicePlacement = const Value.absent(),
+                Value<int> shakeThreshold = const Value.absent(),
               }) => SettingsCompanion(
                 charID: charID,
                 textSize: textSize,
@@ -8612,6 +8681,7 @@ class $$SettingsTableTableManager
                 backgroundMain: backgroundMain,
                 backgroundSecondary: backgroundSecondary,
                 dicePlacement: dicePlacement,
+                shakeThreshold: shakeThreshold,
               ),
           createCompanionCallback:
               ({
@@ -8621,6 +8691,7 @@ class $$SettingsTableTableManager
                 Value<int> backgroundMain = const Value.absent(),
                 Value<int> backgroundSecondary = const Value.absent(),
                 Value<int> dicePlacement = const Value.absent(),
+                Value<int> shakeThreshold = const Value.absent(),
               }) => SettingsCompanion.insert(
                 charID: charID,
                 textSize: textSize,
@@ -8628,6 +8699,7 @@ class $$SettingsTableTableManager
                 backgroundMain: backgroundMain,
                 backgroundSecondary: backgroundSecondary,
                 dicePlacement: dicePlacement,
+                shakeThreshold: shakeThreshold,
               ),
           withReferenceMapper: (p0) => p0
               .map(

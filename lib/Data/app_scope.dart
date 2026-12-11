@@ -9,7 +9,9 @@ const defaultSettings = Setting(
   backgroundMain: 0xFF000000,
   backgroundSecondary: 0xFFF44336,
   dicePlacement: 1,
+  shakeThreshold: 6,
 );
+
 
 class AppState {
   AppState(this.db);
