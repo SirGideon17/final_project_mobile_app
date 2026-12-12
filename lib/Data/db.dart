@@ -42,6 +42,9 @@ class Characters extends Table {
   TextColumn get skillsList => text()();
   TextColumn get inventoryID => text()();
   TextColumn get inventoryNum => text()();
+  TextColumn get numHitDice => text().withDefault(const Constant('0,0,0,0'))();
+  TextColumn get hitDiceSize => text().withDefault(const Constant('6,8,10,12'))();
+  IntColumn get currentHitPoints => integer()();
 }
 
 class Spells extends Table {
@@ -54,6 +57,7 @@ class Spells extends Table {
   TextColumn get spellSchool => text()();
   IntColumn get range => integer()();
   TextColumn get duration => text()();
+  TextColumn get srdIndex => text().nullable()();
 
 }
 
@@ -62,6 +66,7 @@ mixin ItemMixin on Table {
   TextColumn get itemName => text()();
   TextColumn get itemDescription => text()();
   IntColumn get itemCat => integer()();
+  TextColumn get srdIndex => text().nullable()();
 }
 
 class Items extends Table with ItemMixin {
@@ -73,6 +78,7 @@ class Items extends Table with ItemMixin {
   IntColumn get price => integer()();
   TextColumn get priceType => text()();
   IntColumn get weight => integer()();
+
 
 }
 
@@ -116,6 +122,7 @@ class CFeatures extends Table {
   IntColumn get featureID => integer().autoIncrement()();
   TextColumn get featureName => text()();
   TextColumn get featureDesc => text()();
+  TextColumn get srdIndex => text().nullable()();
 
 }
 
@@ -177,7 +184,7 @@ class AppDatabase extends _$AppDatabase {
 
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -186,8 +193,16 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) {
         await m.addColumn(settings, settings.shakeThreshold);
       }
+      if (from < 3) {
+        await m.addColumn(cFeatures, cFeatures.srdIndex);
+        await m.addColumn(spells, spells.srdIndex);
+        await m.addColumn(items, items.srdIndex);
+        await m.addColumn(weapons, weapons.srdIndex);
+        await m.addColumn(armors, armors.srdIndex);
+      }
     },
   );
+
 
 
 

@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:final_project/Data/app_scope.dart';
 import 'package:final_project/ui/core/app_theme.dart';
 import 'package:final_project/ui/core/Pages/MainScaffold.dart';
+import 'package:final_project/Data/srd_importer.dart';
+import 'dart:async';
 
 void main() async {
 
@@ -11,13 +13,18 @@ void main() async {
 
   final state = AppState(AppDatabase());
 
-  // TEMPORARY: loads character 1 so you can test before the intro screen exists.
-  await state.selectCharacter(1);
+  final importer = SrdImporter(state.db);
+
+  // TEMPORARY until the intro screen exists: load the seeded test character.
+  final testId = await importer.ensureTestCharacter();
+  await state.selectCharacter(testId);
 
   runApp(AppScope(
     state: state,
     child: const MyApp(),
   ));
+
+  unawaited(importer.run(testCharID: testId)); // background, needs internet
 }
 
 class MyApp extends StatelessWidget {

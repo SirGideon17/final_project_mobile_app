@@ -312,6 +312,41 @@ class $CharactersTable extends Characters
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _numHitDiceMeta = const VerificationMeta(
+    'numHitDice',
+  );
+  @override
+  late final GeneratedColumn<String> numHitDice = GeneratedColumn<String>(
+    'num_hit_dice',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('0,0,0,0'),
+  );
+  static const VerificationMeta _hitDiceSizeMeta = const VerificationMeta(
+    'hitDiceSize',
+  );
+  @override
+  late final GeneratedColumn<String> hitDiceSize = GeneratedColumn<String>(
+    'hit_dice_size',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('6,8,10,12'),
+  );
+  static const VerificationMeta _currentHitPointsMeta = const VerificationMeta(
+    'currentHitPoints',
+  );
+  @override
+  late final GeneratedColumn<int> currentHitPoints = GeneratedColumn<int>(
+    'current_hit_points',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     charID,
@@ -341,6 +376,9 @@ class $CharactersTable extends Characters
     skillsList,
     inventoryID,
     inventoryNum,
+    numHitDice,
+    hitDiceSize,
+    currentHitPoints,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -592,6 +630,35 @@ class $CharactersTable extends Characters
     } else if (isInserting) {
       context.missing(_inventoryNumMeta);
     }
+    if (data.containsKey('num_hit_dice')) {
+      context.handle(
+        _numHitDiceMeta,
+        numHitDice.isAcceptableOrUnknown(
+          data['num_hit_dice']!,
+          _numHitDiceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('hit_dice_size')) {
+      context.handle(
+        _hitDiceSizeMeta,
+        hitDiceSize.isAcceptableOrUnknown(
+          data['hit_dice_size']!,
+          _hitDiceSizeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('current_hit_points')) {
+      context.handle(
+        _currentHitPointsMeta,
+        currentHitPoints.isAcceptableOrUnknown(
+          data['current_hit_points']!,
+          _currentHitPointsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_currentHitPointsMeta);
+    }
     return context;
   }
 
@@ -709,6 +776,18 @@ class $CharactersTable extends Characters
         DriftSqlType.string,
         data['${effectivePrefix}inventory_num'],
       )!,
+      numHitDice: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}num_hit_dice'],
+      )!,
+      hitDiceSize: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hit_dice_size'],
+      )!,
+      currentHitPoints: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_hit_points'],
+      )!,
     );
   }
 
@@ -746,6 +825,9 @@ class Character extends DataClass implements Insertable<Character> {
   final String skillsList;
   final String inventoryID;
   final String inventoryNum;
+  final String numHitDice;
+  final String hitDiceSize;
+  final int currentHitPoints;
   const Character({
     required this.charID,
     required this.name,
@@ -774,6 +856,9 @@ class Character extends DataClass implements Insertable<Character> {
     required this.skillsList,
     required this.inventoryID,
     required this.inventoryNum,
+    required this.numHitDice,
+    required this.hitDiceSize,
+    required this.currentHitPoints,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -805,6 +890,9 @@ class Character extends DataClass implements Insertable<Character> {
     map['skills_list'] = Variable<String>(skillsList);
     map['inventory_i_d'] = Variable<String>(inventoryID);
     map['inventory_num'] = Variable<String>(inventoryNum);
+    map['num_hit_dice'] = Variable<String>(numHitDice);
+    map['hit_dice_size'] = Variable<String>(hitDiceSize);
+    map['current_hit_points'] = Variable<int>(currentHitPoints);
     return map;
   }
 
@@ -837,6 +925,9 @@ class Character extends DataClass implements Insertable<Character> {
       skillsList: Value(skillsList),
       inventoryID: Value(inventoryID),
       inventoryNum: Value(inventoryNum),
+      numHitDice: Value(numHitDice),
+      hitDiceSize: Value(hitDiceSize),
+      currentHitPoints: Value(currentHitPoints),
     );
   }
 
@@ -873,6 +964,9 @@ class Character extends DataClass implements Insertable<Character> {
       skillsList: serializer.fromJson<String>(json['skillsList']),
       inventoryID: serializer.fromJson<String>(json['inventoryID']),
       inventoryNum: serializer.fromJson<String>(json['inventoryNum']),
+      numHitDice: serializer.fromJson<String>(json['numHitDice']),
+      hitDiceSize: serializer.fromJson<String>(json['hitDiceSize']),
+      currentHitPoints: serializer.fromJson<int>(json['currentHitPoints']),
     );
   }
   @override
@@ -906,6 +1000,9 @@ class Character extends DataClass implements Insertable<Character> {
       'skillsList': serializer.toJson<String>(skillsList),
       'inventoryID': serializer.toJson<String>(inventoryID),
       'inventoryNum': serializer.toJson<String>(inventoryNum),
+      'numHitDice': serializer.toJson<String>(numHitDice),
+      'hitDiceSize': serializer.toJson<String>(hitDiceSize),
+      'currentHitPoints': serializer.toJson<int>(currentHitPoints),
     };
   }
 
@@ -937,6 +1034,9 @@ class Character extends DataClass implements Insertable<Character> {
     String? skillsList,
     String? inventoryID,
     String? inventoryNum,
+    String? numHitDice,
+    String? hitDiceSize,
+    int? currentHitPoints,
   }) => Character(
     charID: charID ?? this.charID,
     name: name ?? this.name,
@@ -965,6 +1065,9 @@ class Character extends DataClass implements Insertable<Character> {
     skillsList: skillsList ?? this.skillsList,
     inventoryID: inventoryID ?? this.inventoryID,
     inventoryNum: inventoryNum ?? this.inventoryNum,
+    numHitDice: numHitDice ?? this.numHitDice,
+    hitDiceSize: hitDiceSize ?? this.hitDiceSize,
+    currentHitPoints: currentHitPoints ?? this.currentHitPoints,
   );
   Character copyWithCompanion(CharactersCompanion data) {
     return Character(
@@ -1017,6 +1120,15 @@ class Character extends DataClass implements Insertable<Character> {
       inventoryNum: data.inventoryNum.present
           ? data.inventoryNum.value
           : this.inventoryNum,
+      numHitDice: data.numHitDice.present
+          ? data.numHitDice.value
+          : this.numHitDice,
+      hitDiceSize: data.hitDiceSize.present
+          ? data.hitDiceSize.value
+          : this.hitDiceSize,
+      currentHitPoints: data.currentHitPoints.present
+          ? data.currentHitPoints.value
+          : this.currentHitPoints,
     );
   }
 
@@ -1049,7 +1161,10 @@ class Character extends DataClass implements Insertable<Character> {
           ..write('charChrSav: $charChrSav, ')
           ..write('skillsList: $skillsList, ')
           ..write('inventoryID: $inventoryID, ')
-          ..write('inventoryNum: $inventoryNum')
+          ..write('inventoryNum: $inventoryNum, ')
+          ..write('numHitDice: $numHitDice, ')
+          ..write('hitDiceSize: $hitDiceSize, ')
+          ..write('currentHitPoints: $currentHitPoints')
           ..write(')'))
         .toString();
   }
@@ -1083,6 +1198,9 @@ class Character extends DataClass implements Insertable<Character> {
     skillsList,
     inventoryID,
     inventoryNum,
+    numHitDice,
+    hitDiceSize,
+    currentHitPoints,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -1114,7 +1232,10 @@ class Character extends DataClass implements Insertable<Character> {
           other.charChrSav == this.charChrSav &&
           other.skillsList == this.skillsList &&
           other.inventoryID == this.inventoryID &&
-          other.inventoryNum == this.inventoryNum);
+          other.inventoryNum == this.inventoryNum &&
+          other.numHitDice == this.numHitDice &&
+          other.hitDiceSize == this.hitDiceSize &&
+          other.currentHitPoints == this.currentHitPoints);
 }
 
 class CharactersCompanion extends UpdateCompanion<Character> {
@@ -1145,6 +1266,9 @@ class CharactersCompanion extends UpdateCompanion<Character> {
   final Value<String> skillsList;
   final Value<String> inventoryID;
   final Value<String> inventoryNum;
+  final Value<String> numHitDice;
+  final Value<String> hitDiceSize;
+  final Value<int> currentHitPoints;
   const CharactersCompanion({
     this.charID = const Value.absent(),
     this.name = const Value.absent(),
@@ -1173,6 +1297,9 @@ class CharactersCompanion extends UpdateCompanion<Character> {
     this.skillsList = const Value.absent(),
     this.inventoryID = const Value.absent(),
     this.inventoryNum = const Value.absent(),
+    this.numHitDice = const Value.absent(),
+    this.hitDiceSize = const Value.absent(),
+    this.currentHitPoints = const Value.absent(),
   });
   CharactersCompanion.insert({
     this.charID = const Value.absent(),
@@ -1202,6 +1329,9 @@ class CharactersCompanion extends UpdateCompanion<Character> {
     required String skillsList,
     required String inventoryID,
     required String inventoryNum,
+    this.numHitDice = const Value.absent(),
+    this.hitDiceSize = const Value.absent(),
+    required int currentHitPoints,
   }) : name = Value(name),
        charStr = Value(charStr),
        charDex = Value(charDex),
@@ -1227,7 +1357,8 @@ class CharactersCompanion extends UpdateCompanion<Character> {
        charChrSav = Value(charChrSav),
        skillsList = Value(skillsList),
        inventoryID = Value(inventoryID),
-       inventoryNum = Value(inventoryNum);
+       inventoryNum = Value(inventoryNum),
+       currentHitPoints = Value(currentHitPoints);
   static Insertable<Character> custom({
     Expression<int>? charID,
     Expression<String>? name,
@@ -1256,6 +1387,9 @@ class CharactersCompanion extends UpdateCompanion<Character> {
     Expression<String>? skillsList,
     Expression<String>? inventoryID,
     Expression<String>? inventoryNum,
+    Expression<String>? numHitDice,
+    Expression<String>? hitDiceSize,
+    Expression<int>? currentHitPoints,
   }) {
     return RawValuesInsertable({
       if (charID != null) 'char_i_d': charID,
@@ -1285,6 +1419,9 @@ class CharactersCompanion extends UpdateCompanion<Character> {
       if (skillsList != null) 'skills_list': skillsList,
       if (inventoryID != null) 'inventory_i_d': inventoryID,
       if (inventoryNum != null) 'inventory_num': inventoryNum,
+      if (numHitDice != null) 'num_hit_dice': numHitDice,
+      if (hitDiceSize != null) 'hit_dice_size': hitDiceSize,
+      if (currentHitPoints != null) 'current_hit_points': currentHitPoints,
     });
   }
 
@@ -1316,6 +1453,9 @@ class CharactersCompanion extends UpdateCompanion<Character> {
     Value<String>? skillsList,
     Value<String>? inventoryID,
     Value<String>? inventoryNum,
+    Value<String>? numHitDice,
+    Value<String>? hitDiceSize,
+    Value<int>? currentHitPoints,
   }) {
     return CharactersCompanion(
       charID: charID ?? this.charID,
@@ -1345,6 +1485,9 @@ class CharactersCompanion extends UpdateCompanion<Character> {
       skillsList: skillsList ?? this.skillsList,
       inventoryID: inventoryID ?? this.inventoryID,
       inventoryNum: inventoryNum ?? this.inventoryNum,
+      numHitDice: numHitDice ?? this.numHitDice,
+      hitDiceSize: hitDiceSize ?? this.hitDiceSize,
+      currentHitPoints: currentHitPoints ?? this.currentHitPoints,
     );
   }
 
@@ -1432,6 +1575,15 @@ class CharactersCompanion extends UpdateCompanion<Character> {
     if (inventoryNum.present) {
       map['inventory_num'] = Variable<String>(inventoryNum.value);
     }
+    if (numHitDice.present) {
+      map['num_hit_dice'] = Variable<String>(numHitDice.value);
+    }
+    if (hitDiceSize.present) {
+      map['hit_dice_size'] = Variable<String>(hitDiceSize.value);
+    }
+    if (currentHitPoints.present) {
+      map['current_hit_points'] = Variable<int>(currentHitPoints.value);
+    }
     return map;
   }
 
@@ -1464,7 +1616,10 @@ class CharactersCompanion extends UpdateCompanion<Character> {
           ..write('charChrSav: $charChrSav, ')
           ..write('skillsList: $skillsList, ')
           ..write('inventoryID: $inventoryID, ')
-          ..write('inventoryNum: $inventoryNum')
+          ..write('inventoryNum: $inventoryNum, ')
+          ..write('numHitDice: $numHitDice, ')
+          ..write('hitDiceSize: $hitDiceSize, ')
+          ..write('currentHitPoints: $currentHitPoints')
           ..write(')'))
         .toString();
   }
@@ -1576,6 +1731,17 @@ class $SpellsTable extends Spells with TableInfo<$SpellsTable, Spell> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _srdIndexMeta = const VerificationMeta(
+    'srdIndex',
+  );
+  @override
+  late final GeneratedColumn<String> srdIndex = GeneratedColumn<String>(
+    'srd_index',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     spellID,
@@ -1587,6 +1753,7 @@ class $SpellsTable extends Spells with TableInfo<$SpellsTable, Spell> {
     spellSchool,
     range,
     duration,
+    srdIndex,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1676,6 +1843,12 @@ class $SpellsTable extends Spells with TableInfo<$SpellsTable, Spell> {
     } else if (isInserting) {
       context.missing(_durationMeta);
     }
+    if (data.containsKey('srd_index')) {
+      context.handle(
+        _srdIndexMeta,
+        srdIndex.isAcceptableOrUnknown(data['srd_index']!, _srdIndexMeta),
+      );
+    }
     return context;
   }
 
@@ -1721,6 +1894,10 @@ class $SpellsTable extends Spells with TableInfo<$SpellsTable, Spell> {
         DriftSqlType.string,
         data['${effectivePrefix}duration'],
       )!,
+      srdIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}srd_index'],
+      ),
     );
   }
 
@@ -1740,6 +1917,7 @@ class Spell extends DataClass implements Insertable<Spell> {
   final String spellSchool;
   final int range;
   final String duration;
+  final String? srdIndex;
   const Spell({
     required this.spellID,
     required this.spellName,
@@ -1750,6 +1928,7 @@ class Spell extends DataClass implements Insertable<Spell> {
     required this.spellSchool,
     required this.range,
     required this.duration,
+    this.srdIndex,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1763,6 +1942,9 @@ class Spell extends DataClass implements Insertable<Spell> {
     map['spell_school'] = Variable<String>(spellSchool);
     map['range'] = Variable<int>(range);
     map['duration'] = Variable<String>(duration);
+    if (!nullToAbsent || srdIndex != null) {
+      map['srd_index'] = Variable<String>(srdIndex);
+    }
     return map;
   }
 
@@ -1777,6 +1959,9 @@ class Spell extends DataClass implements Insertable<Spell> {
       spellSchool: Value(spellSchool),
       range: Value(range),
       duration: Value(duration),
+      srdIndex: srdIndex == null && nullToAbsent
+          ? const Value.absent()
+          : Value(srdIndex),
     );
   }
 
@@ -1795,6 +1980,7 @@ class Spell extends DataClass implements Insertable<Spell> {
       spellSchool: serializer.fromJson<String>(json['spellSchool']),
       range: serializer.fromJson<int>(json['range']),
       duration: serializer.fromJson<String>(json['duration']),
+      srdIndex: serializer.fromJson<String?>(json['srdIndex']),
     );
   }
   @override
@@ -1810,6 +1996,7 @@ class Spell extends DataClass implements Insertable<Spell> {
       'spellSchool': serializer.toJson<String>(spellSchool),
       'range': serializer.toJson<int>(range),
       'duration': serializer.toJson<String>(duration),
+      'srdIndex': serializer.toJson<String?>(srdIndex),
     };
   }
 
@@ -1823,6 +2010,7 @@ class Spell extends DataClass implements Insertable<Spell> {
     String? spellSchool,
     int? range,
     String? duration,
+    Value<String?> srdIndex = const Value.absent(),
   }) => Spell(
     spellID: spellID ?? this.spellID,
     spellName: spellName ?? this.spellName,
@@ -1833,6 +2021,7 @@ class Spell extends DataClass implements Insertable<Spell> {
     spellSchool: spellSchool ?? this.spellSchool,
     range: range ?? this.range,
     duration: duration ?? this.duration,
+    srdIndex: srdIndex.present ? srdIndex.value : this.srdIndex,
   );
   Spell copyWithCompanion(SpellsCompanion data) {
     return Spell(
@@ -1853,6 +2042,7 @@ class Spell extends DataClass implements Insertable<Spell> {
           : this.spellSchool,
       range: data.range.present ? data.range.value : this.range,
       duration: data.duration.present ? data.duration.value : this.duration,
+      srdIndex: data.srdIndex.present ? data.srdIndex.value : this.srdIndex,
     );
   }
 
@@ -1867,7 +2057,8 @@ class Spell extends DataClass implements Insertable<Spell> {
           ..write('spellLevel: $spellLevel, ')
           ..write('spellSchool: $spellSchool, ')
           ..write('range: $range, ')
-          ..write('duration: $duration')
+          ..write('duration: $duration, ')
+          ..write('srdIndex: $srdIndex')
           ..write(')'))
         .toString();
   }
@@ -1883,6 +2074,7 @@ class Spell extends DataClass implements Insertable<Spell> {
     spellSchool,
     range,
     duration,
+    srdIndex,
   );
   @override
   bool operator ==(Object other) =>
@@ -1896,7 +2088,8 @@ class Spell extends DataClass implements Insertable<Spell> {
           other.spellLevel == this.spellLevel &&
           other.spellSchool == this.spellSchool &&
           other.range == this.range &&
-          other.duration == this.duration);
+          other.duration == this.duration &&
+          other.srdIndex == this.srdIndex);
 }
 
 class SpellsCompanion extends UpdateCompanion<Spell> {
@@ -1909,6 +2102,7 @@ class SpellsCompanion extends UpdateCompanion<Spell> {
   final Value<String> spellSchool;
   final Value<int> range;
   final Value<String> duration;
+  final Value<String?> srdIndex;
   const SpellsCompanion({
     this.spellID = const Value.absent(),
     this.spellName = const Value.absent(),
@@ -1919,6 +2113,7 @@ class SpellsCompanion extends UpdateCompanion<Spell> {
     this.spellSchool = const Value.absent(),
     this.range = const Value.absent(),
     this.duration = const Value.absent(),
+    this.srdIndex = const Value.absent(),
   });
   SpellsCompanion.insert({
     this.spellID = const Value.absent(),
@@ -1930,6 +2125,7 @@ class SpellsCompanion extends UpdateCompanion<Spell> {
     required String spellSchool,
     required int range,
     required String duration,
+    this.srdIndex = const Value.absent(),
   }) : spellName = Value(spellName),
        spellDisc = Value(spellDisc),
        components = Value(components),
@@ -1948,6 +2144,7 @@ class SpellsCompanion extends UpdateCompanion<Spell> {
     Expression<String>? spellSchool,
     Expression<int>? range,
     Expression<String>? duration,
+    Expression<String>? srdIndex,
   }) {
     return RawValuesInsertable({
       if (spellID != null) 'spell_i_d': spellID,
@@ -1959,6 +2156,7 @@ class SpellsCompanion extends UpdateCompanion<Spell> {
       if (spellSchool != null) 'spell_school': spellSchool,
       if (range != null) 'range': range,
       if (duration != null) 'duration': duration,
+      if (srdIndex != null) 'srd_index': srdIndex,
     });
   }
 
@@ -1972,6 +2170,7 @@ class SpellsCompanion extends UpdateCompanion<Spell> {
     Value<String>? spellSchool,
     Value<int>? range,
     Value<String>? duration,
+    Value<String?>? srdIndex,
   }) {
     return SpellsCompanion(
       spellID: spellID ?? this.spellID,
@@ -1983,6 +2182,7 @@ class SpellsCompanion extends UpdateCompanion<Spell> {
       spellSchool: spellSchool ?? this.spellSchool,
       range: range ?? this.range,
       duration: duration ?? this.duration,
+      srdIndex: srdIndex ?? this.srdIndex,
     );
   }
 
@@ -2016,6 +2216,9 @@ class SpellsCompanion extends UpdateCompanion<Spell> {
     if (duration.present) {
       map['duration'] = Variable<String>(duration.value);
     }
+    if (srdIndex.present) {
+      map['srd_index'] = Variable<String>(srdIndex.value);
+    }
     return map;
   }
 
@@ -2030,7 +2233,8 @@ class SpellsCompanion extends UpdateCompanion<Spell> {
           ..write('spellLevel: $spellLevel, ')
           ..write('spellSchool: $spellSchool, ')
           ..write('range: $range, ')
-          ..write('duration: $duration')
+          ..write('duration: $duration, ')
+          ..write('srdIndex: $srdIndex')
           ..write(')'))
         .toString();
   }
@@ -2086,6 +2290,17 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, Item> {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
+  );
+  static const VerificationMeta _srdIndexMeta = const VerificationMeta(
+    'srdIndex',
+  );
+  @override
+  late final GeneratedColumn<String> srdIndex = GeneratedColumn<String>(
+    'srd_index',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _wearableMeta = const VerificationMeta(
     'wearable',
@@ -2150,6 +2365,7 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, Item> {
     itemName,
     itemDescription,
     itemCat,
+    srdIndex,
     wearable,
     equipped,
     price,
@@ -2200,6 +2416,12 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, Item> {
       );
     } else if (isInserting) {
       context.missing(_itemCatMeta);
+    }
+    if (data.containsKey('srd_index')) {
+      context.handle(
+        _srdIndexMeta,
+        srdIndex.isAcceptableOrUnknown(data['srd_index']!, _srdIndexMeta),
+      );
     }
     if (data.containsKey('wearable')) {
       context.handle(
@@ -2266,6 +2488,10 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, Item> {
         DriftSqlType.int,
         data['${effectivePrefix}item_cat'],
       )!,
+      srdIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}srd_index'],
+      ),
       wearable: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}wearable'],
@@ -2300,6 +2526,7 @@ class Item extends DataClass implements Insertable<Item> {
   final String itemName;
   final String itemDescription;
   final int itemCat;
+  final String? srdIndex;
   final bool wearable;
   final bool equipped;
   final int price;
@@ -2310,6 +2537,7 @@ class Item extends DataClass implements Insertable<Item> {
     required this.itemName,
     required this.itemDescription,
     required this.itemCat,
+    this.srdIndex,
     required this.wearable,
     required this.equipped,
     required this.price,
@@ -2323,6 +2551,9 @@ class Item extends DataClass implements Insertable<Item> {
     map['item_name'] = Variable<String>(itemName);
     map['item_description'] = Variable<String>(itemDescription);
     map['item_cat'] = Variable<int>(itemCat);
+    if (!nullToAbsent || srdIndex != null) {
+      map['srd_index'] = Variable<String>(srdIndex);
+    }
     map['wearable'] = Variable<bool>(wearable);
     map['equipped'] = Variable<bool>(equipped);
     map['price'] = Variable<int>(price);
@@ -2337,6 +2568,9 @@ class Item extends DataClass implements Insertable<Item> {
       itemName: Value(itemName),
       itemDescription: Value(itemDescription),
       itemCat: Value(itemCat),
+      srdIndex: srdIndex == null && nullToAbsent
+          ? const Value.absent()
+          : Value(srdIndex),
       wearable: Value(wearable),
       equipped: Value(equipped),
       price: Value(price),
@@ -2355,6 +2589,7 @@ class Item extends DataClass implements Insertable<Item> {
       itemName: serializer.fromJson<String>(json['itemName']),
       itemDescription: serializer.fromJson<String>(json['itemDescription']),
       itemCat: serializer.fromJson<int>(json['itemCat']),
+      srdIndex: serializer.fromJson<String?>(json['srdIndex']),
       wearable: serializer.fromJson<bool>(json['wearable']),
       equipped: serializer.fromJson<bool>(json['equipped']),
       price: serializer.fromJson<int>(json['price']),
@@ -2370,6 +2605,7 @@ class Item extends DataClass implements Insertable<Item> {
       'itemName': serializer.toJson<String>(itemName),
       'itemDescription': serializer.toJson<String>(itemDescription),
       'itemCat': serializer.toJson<int>(itemCat),
+      'srdIndex': serializer.toJson<String?>(srdIndex),
       'wearable': serializer.toJson<bool>(wearable),
       'equipped': serializer.toJson<bool>(equipped),
       'price': serializer.toJson<int>(price),
@@ -2383,6 +2619,7 @@ class Item extends DataClass implements Insertable<Item> {
     String? itemName,
     String? itemDescription,
     int? itemCat,
+    Value<String?> srdIndex = const Value.absent(),
     bool? wearable,
     bool? equipped,
     int? price,
@@ -2393,6 +2630,7 @@ class Item extends DataClass implements Insertable<Item> {
     itemName: itemName ?? this.itemName,
     itemDescription: itemDescription ?? this.itemDescription,
     itemCat: itemCat ?? this.itemCat,
+    srdIndex: srdIndex.present ? srdIndex.value : this.srdIndex,
     wearable: wearable ?? this.wearable,
     equipped: equipped ?? this.equipped,
     price: price ?? this.price,
@@ -2407,6 +2645,7 @@ class Item extends DataClass implements Insertable<Item> {
           ? data.itemDescription.value
           : this.itemDescription,
       itemCat: data.itemCat.present ? data.itemCat.value : this.itemCat,
+      srdIndex: data.srdIndex.present ? data.srdIndex.value : this.srdIndex,
       wearable: data.wearable.present ? data.wearable.value : this.wearable,
       equipped: data.equipped.present ? data.equipped.value : this.equipped,
       price: data.price.present ? data.price.value : this.price,
@@ -2422,6 +2661,7 @@ class Item extends DataClass implements Insertable<Item> {
           ..write('itemName: $itemName, ')
           ..write('itemDescription: $itemDescription, ')
           ..write('itemCat: $itemCat, ')
+          ..write('srdIndex: $srdIndex, ')
           ..write('wearable: $wearable, ')
           ..write('equipped: $equipped, ')
           ..write('price: $price, ')
@@ -2437,6 +2677,7 @@ class Item extends DataClass implements Insertable<Item> {
     itemName,
     itemDescription,
     itemCat,
+    srdIndex,
     wearable,
     equipped,
     price,
@@ -2451,6 +2692,7 @@ class Item extends DataClass implements Insertable<Item> {
           other.itemName == this.itemName &&
           other.itemDescription == this.itemDescription &&
           other.itemCat == this.itemCat &&
+          other.srdIndex == this.srdIndex &&
           other.wearable == this.wearable &&
           other.equipped == this.equipped &&
           other.price == this.price &&
@@ -2463,6 +2705,7 @@ class ItemsCompanion extends UpdateCompanion<Item> {
   final Value<String> itemName;
   final Value<String> itemDescription;
   final Value<int> itemCat;
+  final Value<String?> srdIndex;
   final Value<bool> wearable;
   final Value<bool> equipped;
   final Value<int> price;
@@ -2473,6 +2716,7 @@ class ItemsCompanion extends UpdateCompanion<Item> {
     this.itemName = const Value.absent(),
     this.itemDescription = const Value.absent(),
     this.itemCat = const Value.absent(),
+    this.srdIndex = const Value.absent(),
     this.wearable = const Value.absent(),
     this.equipped = const Value.absent(),
     this.price = const Value.absent(),
@@ -2484,6 +2728,7 @@ class ItemsCompanion extends UpdateCompanion<Item> {
     required String itemName,
     required String itemDescription,
     required int itemCat,
+    this.srdIndex = const Value.absent(),
     required bool wearable,
     required bool equipped,
     required int price,
@@ -2502,6 +2747,7 @@ class ItemsCompanion extends UpdateCompanion<Item> {
     Expression<String>? itemName,
     Expression<String>? itemDescription,
     Expression<int>? itemCat,
+    Expression<String>? srdIndex,
     Expression<bool>? wearable,
     Expression<bool>? equipped,
     Expression<int>? price,
@@ -2513,6 +2759,7 @@ class ItemsCompanion extends UpdateCompanion<Item> {
       if (itemName != null) 'item_name': itemName,
       if (itemDescription != null) 'item_description': itemDescription,
       if (itemCat != null) 'item_cat': itemCat,
+      if (srdIndex != null) 'srd_index': srdIndex,
       if (wearable != null) 'wearable': wearable,
       if (equipped != null) 'equipped': equipped,
       if (price != null) 'price': price,
@@ -2526,6 +2773,7 @@ class ItemsCompanion extends UpdateCompanion<Item> {
     Value<String>? itemName,
     Value<String>? itemDescription,
     Value<int>? itemCat,
+    Value<String?>? srdIndex,
     Value<bool>? wearable,
     Value<bool>? equipped,
     Value<int>? price,
@@ -2537,6 +2785,7 @@ class ItemsCompanion extends UpdateCompanion<Item> {
       itemName: itemName ?? this.itemName,
       itemDescription: itemDescription ?? this.itemDescription,
       itemCat: itemCat ?? this.itemCat,
+      srdIndex: srdIndex ?? this.srdIndex,
       wearable: wearable ?? this.wearable,
       equipped: equipped ?? this.equipped,
       price: price ?? this.price,
@@ -2559,6 +2808,9 @@ class ItemsCompanion extends UpdateCompanion<Item> {
     }
     if (itemCat.present) {
       map['item_cat'] = Variable<int>(itemCat.value);
+    }
+    if (srdIndex.present) {
+      map['srd_index'] = Variable<String>(srdIndex.value);
     }
     if (wearable.present) {
       map['wearable'] = Variable<bool>(wearable.value);
@@ -2585,6 +2837,7 @@ class ItemsCompanion extends UpdateCompanion<Item> {
           ..write('itemName: $itemName, ')
           ..write('itemDescription: $itemDescription, ')
           ..write('itemCat: $itemCat, ')
+          ..write('srdIndex: $srdIndex, ')
           ..write('wearable: $wearable, ')
           ..write('equipped: $equipped, ')
           ..write('price: $price, ')
@@ -2997,6 +3250,17 @@ class $WeaponsTable extends Weapons with TableInfo<$WeaponsTable, Weapon> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _srdIndexMeta = const VerificationMeta(
+    'srdIndex',
+  );
+  @override
+  late final GeneratedColumn<String> srdIndex = GeneratedColumn<String>(
+    'srd_index',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _damageDieSizeMeta = const VerificationMeta(
     'damageDieSize',
   );
@@ -3078,6 +3342,7 @@ class $WeaponsTable extends Weapons with TableInfo<$WeaponsTable, Weapon> {
     itemName,
     itemDescription,
     itemCat,
+    srdIndex,
     damageDieSize,
     numDice,
     damageType,
@@ -3130,6 +3395,12 @@ class $WeaponsTable extends Weapons with TableInfo<$WeaponsTable, Weapon> {
       );
     } else if (isInserting) {
       context.missing(_itemCatMeta);
+    }
+    if (data.containsKey('srd_index')) {
+      context.handle(
+        _srdIndexMeta,
+        srdIndex.isAcceptableOrUnknown(data['srd_index']!, _srdIndexMeta),
+      );
     }
     if (data.containsKey('damage_die_size')) {
       context.handle(
@@ -3218,6 +3489,10 @@ class $WeaponsTable extends Weapons with TableInfo<$WeaponsTable, Weapon> {
         DriftSqlType.int,
         data['${effectivePrefix}item_cat'],
       )!,
+      srdIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}srd_index'],
+      ),
       damageDieSize: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}damage_die_size'],
@@ -3260,6 +3535,7 @@ class Weapon extends DataClass implements Insertable<Weapon> {
   final String itemName;
   final String itemDescription;
   final int itemCat;
+  final String? srdIndex;
   final int damageDieSize;
   final int numDice;
   final String damageType;
@@ -3272,6 +3548,7 @@ class Weapon extends DataClass implements Insertable<Weapon> {
     required this.itemName,
     required this.itemDescription,
     required this.itemCat,
+    this.srdIndex,
     required this.damageDieSize,
     required this.numDice,
     required this.damageType,
@@ -3287,6 +3564,9 @@ class Weapon extends DataClass implements Insertable<Weapon> {
     map['item_name'] = Variable<String>(itemName);
     map['item_description'] = Variable<String>(itemDescription);
     map['item_cat'] = Variable<int>(itemCat);
+    if (!nullToAbsent || srdIndex != null) {
+      map['srd_index'] = Variable<String>(srdIndex);
+    }
     map['damage_die_size'] = Variable<int>(damageDieSize);
     map['num_dice'] = Variable<int>(numDice);
     map['damage_type'] = Variable<String>(damageType);
@@ -3303,6 +3583,9 @@ class Weapon extends DataClass implements Insertable<Weapon> {
       itemName: Value(itemName),
       itemDescription: Value(itemDescription),
       itemCat: Value(itemCat),
+      srdIndex: srdIndex == null && nullToAbsent
+          ? const Value.absent()
+          : Value(srdIndex),
       damageDieSize: Value(damageDieSize),
       numDice: Value(numDice),
       damageType: Value(damageType),
@@ -3323,6 +3606,7 @@ class Weapon extends DataClass implements Insertable<Weapon> {
       itemName: serializer.fromJson<String>(json['itemName']),
       itemDescription: serializer.fromJson<String>(json['itemDescription']),
       itemCat: serializer.fromJson<int>(json['itemCat']),
+      srdIndex: serializer.fromJson<String?>(json['srdIndex']),
       damageDieSize: serializer.fromJson<int>(json['damageDieSize']),
       numDice: serializer.fromJson<int>(json['numDice']),
       damageType: serializer.fromJson<String>(json['damageType']),
@@ -3340,6 +3624,7 @@ class Weapon extends DataClass implements Insertable<Weapon> {
       'itemName': serializer.toJson<String>(itemName),
       'itemDescription': serializer.toJson<String>(itemDescription),
       'itemCat': serializer.toJson<int>(itemCat),
+      'srdIndex': serializer.toJson<String?>(srdIndex),
       'damageDieSize': serializer.toJson<int>(damageDieSize),
       'numDice': serializer.toJson<int>(numDice),
       'damageType': serializer.toJson<String>(damageType),
@@ -3355,6 +3640,7 @@ class Weapon extends DataClass implements Insertable<Weapon> {
     String? itemName,
     String? itemDescription,
     int? itemCat,
+    Value<String?> srdIndex = const Value.absent(),
     int? damageDieSize,
     int? numDice,
     String? damageType,
@@ -3367,6 +3653,7 @@ class Weapon extends DataClass implements Insertable<Weapon> {
     itemName: itemName ?? this.itemName,
     itemDescription: itemDescription ?? this.itemDescription,
     itemCat: itemCat ?? this.itemCat,
+    srdIndex: srdIndex.present ? srdIndex.value : this.srdIndex,
     damageDieSize: damageDieSize ?? this.damageDieSize,
     numDice: numDice ?? this.numDice,
     damageType: damageType ?? this.damageType,
@@ -3383,6 +3670,7 @@ class Weapon extends DataClass implements Insertable<Weapon> {
           ? data.itemDescription.value
           : this.itemDescription,
       itemCat: data.itemCat.present ? data.itemCat.value : this.itemCat,
+      srdIndex: data.srdIndex.present ? data.srdIndex.value : this.srdIndex,
       damageDieSize: data.damageDieSize.present
           ? data.damageDieSize.value
           : this.damageDieSize,
@@ -3410,6 +3698,7 @@ class Weapon extends DataClass implements Insertable<Weapon> {
           ..write('itemName: $itemName, ')
           ..write('itemDescription: $itemDescription, ')
           ..write('itemCat: $itemCat, ')
+          ..write('srdIndex: $srdIndex, ')
           ..write('damageDieSize: $damageDieSize, ')
           ..write('numDice: $numDice, ')
           ..write('damageType: $damageType, ')
@@ -3427,6 +3716,7 @@ class Weapon extends DataClass implements Insertable<Weapon> {
     itemName,
     itemDescription,
     itemCat,
+    srdIndex,
     damageDieSize,
     numDice,
     damageType,
@@ -3443,6 +3733,7 @@ class Weapon extends DataClass implements Insertable<Weapon> {
           other.itemName == this.itemName &&
           other.itemDescription == this.itemDescription &&
           other.itemCat == this.itemCat &&
+          other.srdIndex == this.srdIndex &&
           other.damageDieSize == this.damageDieSize &&
           other.numDice == this.numDice &&
           other.damageType == this.damageType &&
@@ -3457,6 +3748,7 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
   final Value<String> itemName;
   final Value<String> itemDescription;
   final Value<int> itemCat;
+  final Value<String?> srdIndex;
   final Value<int> damageDieSize;
   final Value<int> numDice;
   final Value<String> damageType;
@@ -3469,6 +3761,7 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
     this.itemName = const Value.absent(),
     this.itemDescription = const Value.absent(),
     this.itemCat = const Value.absent(),
+    this.srdIndex = const Value.absent(),
     this.damageDieSize = const Value.absent(),
     this.numDice = const Value.absent(),
     this.damageType = const Value.absent(),
@@ -3482,6 +3775,7 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
     required String itemName,
     required String itemDescription,
     required int itemCat,
+    this.srdIndex = const Value.absent(),
     required int damageDieSize,
     required int numDice,
     required String damageType,
@@ -3504,6 +3798,7 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
     Expression<String>? itemName,
     Expression<String>? itemDescription,
     Expression<int>? itemCat,
+    Expression<String>? srdIndex,
     Expression<int>? damageDieSize,
     Expression<int>? numDice,
     Expression<String>? damageType,
@@ -3517,6 +3812,7 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
       if (itemName != null) 'item_name': itemName,
       if (itemDescription != null) 'item_description': itemDescription,
       if (itemCat != null) 'item_cat': itemCat,
+      if (srdIndex != null) 'srd_index': srdIndex,
       if (damageDieSize != null) 'damage_die_size': damageDieSize,
       if (numDice != null) 'num_dice': numDice,
       if (damageType != null) 'damage_type': damageType,
@@ -3532,6 +3828,7 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
     Value<String>? itemName,
     Value<String>? itemDescription,
     Value<int>? itemCat,
+    Value<String?>? srdIndex,
     Value<int>? damageDieSize,
     Value<int>? numDice,
     Value<String>? damageType,
@@ -3545,6 +3842,7 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
       itemName: itemName ?? this.itemName,
       itemDescription: itemDescription ?? this.itemDescription,
       itemCat: itemCat ?? this.itemCat,
+      srdIndex: srdIndex ?? this.srdIndex,
       damageDieSize: damageDieSize ?? this.damageDieSize,
       numDice: numDice ?? this.numDice,
       damageType: damageType ?? this.damageType,
@@ -3569,6 +3867,9 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
     }
     if (itemCat.present) {
       map['item_cat'] = Variable<int>(itemCat.value);
+    }
+    if (srdIndex.present) {
+      map['srd_index'] = Variable<String>(srdIndex.value);
     }
     if (damageDieSize.present) {
       map['damage_die_size'] = Variable<int>(damageDieSize.value);
@@ -3601,6 +3902,7 @@ class WeaponsCompanion extends UpdateCompanion<Weapon> {
           ..write('itemName: $itemName, ')
           ..write('itemDescription: $itemDescription, ')
           ..write('itemCat: $itemCat, ')
+          ..write('srdIndex: $srdIndex, ')
           ..write('damageDieSize: $damageDieSize, ')
           ..write('numDice: $numDice, ')
           ..write('damageType: $damageType, ')
@@ -3663,6 +3965,17 @@ class $ArmorsTable extends Armors with TableInfo<$ArmorsTable, Armor> {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
+  );
+  static const VerificationMeta _srdIndexMeta = const VerificationMeta(
+    'srdIndex',
+  );
+  @override
+  late final GeneratedColumn<String> srdIndex = GeneratedColumn<String>(
+    'srd_index',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
@@ -3729,6 +4042,7 @@ class $ArmorsTable extends Armors with TableInfo<$ArmorsTable, Armor> {
     itemName,
     itemDescription,
     itemCat,
+    srdIndex,
     name,
     desc,
     ac,
@@ -3780,6 +4094,12 @@ class $ArmorsTable extends Armors with TableInfo<$ArmorsTable, Armor> {
       );
     } else if (isInserting) {
       context.missing(_itemCatMeta);
+    }
+    if (data.containsKey('srd_index')) {
+      context.handle(
+        _srdIndexMeta,
+        srdIndex.isAcceptableOrUnknown(data['srd_index']!, _srdIndexMeta),
+      );
     }
     if (data.containsKey('name')) {
       context.handle(
@@ -3851,6 +4171,10 @@ class $ArmorsTable extends Armors with TableInfo<$ArmorsTable, Armor> {
         DriftSqlType.int,
         data['${effectivePrefix}item_cat'],
       )!,
+      srdIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}srd_index'],
+      ),
       name: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}name'],
@@ -3889,6 +4213,7 @@ class Armor extends DataClass implements Insertable<Armor> {
   final String itemName;
   final String itemDescription;
   final int itemCat;
+  final String? srdIndex;
   final String name;
   final String desc;
   final int ac;
@@ -3900,6 +4225,7 @@ class Armor extends DataClass implements Insertable<Armor> {
     required this.itemName,
     required this.itemDescription,
     required this.itemCat,
+    this.srdIndex,
     required this.name,
     required this.desc,
     required this.ac,
@@ -3914,6 +4240,9 @@ class Armor extends DataClass implements Insertable<Armor> {
     map['item_name'] = Variable<String>(itemName);
     map['item_description'] = Variable<String>(itemDescription);
     map['item_cat'] = Variable<int>(itemCat);
+    if (!nullToAbsent || srdIndex != null) {
+      map['srd_index'] = Variable<String>(srdIndex);
+    }
     map['name'] = Variable<String>(name);
     map['desc'] = Variable<String>(desc);
     map['ac'] = Variable<int>(ac);
@@ -3929,6 +4258,9 @@ class Armor extends DataClass implements Insertable<Armor> {
       itemName: Value(itemName),
       itemDescription: Value(itemDescription),
       itemCat: Value(itemCat),
+      srdIndex: srdIndex == null && nullToAbsent
+          ? const Value.absent()
+          : Value(srdIndex),
       name: Value(name),
       desc: Value(desc),
       ac: Value(ac),
@@ -3948,6 +4280,7 @@ class Armor extends DataClass implements Insertable<Armor> {
       itemName: serializer.fromJson<String>(json['itemName']),
       itemDescription: serializer.fromJson<String>(json['itemDescription']),
       itemCat: serializer.fromJson<int>(json['itemCat']),
+      srdIndex: serializer.fromJson<String?>(json['srdIndex']),
       name: serializer.fromJson<String>(json['name']),
       desc: serializer.fromJson<String>(json['desc']),
       ac: serializer.fromJson<int>(json['ac']),
@@ -3964,6 +4297,7 @@ class Armor extends DataClass implements Insertable<Armor> {
       'itemName': serializer.toJson<String>(itemName),
       'itemDescription': serializer.toJson<String>(itemDescription),
       'itemCat': serializer.toJson<int>(itemCat),
+      'srdIndex': serializer.toJson<String?>(srdIndex),
       'name': serializer.toJson<String>(name),
       'desc': serializer.toJson<String>(desc),
       'ac': serializer.toJson<int>(ac),
@@ -3978,6 +4312,7 @@ class Armor extends DataClass implements Insertable<Armor> {
     String? itemName,
     String? itemDescription,
     int? itemCat,
+    Value<String?> srdIndex = const Value.absent(),
     String? name,
     String? desc,
     int? ac,
@@ -3989,6 +4324,7 @@ class Armor extends DataClass implements Insertable<Armor> {
     itemName: itemName ?? this.itemName,
     itemDescription: itemDescription ?? this.itemDescription,
     itemCat: itemCat ?? this.itemCat,
+    srdIndex: srdIndex.present ? srdIndex.value : this.srdIndex,
     name: name ?? this.name,
     desc: desc ?? this.desc,
     ac: ac ?? this.ac,
@@ -4004,6 +4340,7 @@ class Armor extends DataClass implements Insertable<Armor> {
           ? data.itemDescription.value
           : this.itemDescription,
       itemCat: data.itemCat.present ? data.itemCat.value : this.itemCat,
+      srdIndex: data.srdIndex.present ? data.srdIndex.value : this.srdIndex,
       name: data.name.present ? data.name.value : this.name,
       desc: data.desc.present ? data.desc.value : this.desc,
       ac: data.ac.present ? data.ac.value : this.ac,
@@ -4020,6 +4357,7 @@ class Armor extends DataClass implements Insertable<Armor> {
           ..write('itemName: $itemName, ')
           ..write('itemDescription: $itemDescription, ')
           ..write('itemCat: $itemCat, ')
+          ..write('srdIndex: $srdIndex, ')
           ..write('name: $name, ')
           ..write('desc: $desc, ')
           ..write('ac: $ac, ')
@@ -4036,6 +4374,7 @@ class Armor extends DataClass implements Insertable<Armor> {
     itemName,
     itemDescription,
     itemCat,
+    srdIndex,
     name,
     desc,
     ac,
@@ -4051,6 +4390,7 @@ class Armor extends DataClass implements Insertable<Armor> {
           other.itemName == this.itemName &&
           other.itemDescription == this.itemDescription &&
           other.itemCat == this.itemCat &&
+          other.srdIndex == this.srdIndex &&
           other.name == this.name &&
           other.desc == this.desc &&
           other.ac == this.ac &&
@@ -4064,6 +4404,7 @@ class ArmorsCompanion extends UpdateCompanion<Armor> {
   final Value<String> itemName;
   final Value<String> itemDescription;
   final Value<int> itemCat;
+  final Value<String?> srdIndex;
   final Value<String> name;
   final Value<String> desc;
   final Value<int> ac;
@@ -4075,6 +4416,7 @@ class ArmorsCompanion extends UpdateCompanion<Armor> {
     this.itemName = const Value.absent(),
     this.itemDescription = const Value.absent(),
     this.itemCat = const Value.absent(),
+    this.srdIndex = const Value.absent(),
     this.name = const Value.absent(),
     this.desc = const Value.absent(),
     this.ac = const Value.absent(),
@@ -4087,6 +4429,7 @@ class ArmorsCompanion extends UpdateCompanion<Armor> {
     required String itemName,
     required String itemDescription,
     required int itemCat,
+    this.srdIndex = const Value.absent(),
     required String name,
     required String desc,
     required int ac,
@@ -4107,6 +4450,7 @@ class ArmorsCompanion extends UpdateCompanion<Armor> {
     Expression<String>? itemName,
     Expression<String>? itemDescription,
     Expression<int>? itemCat,
+    Expression<String>? srdIndex,
     Expression<String>? name,
     Expression<String>? desc,
     Expression<int>? ac,
@@ -4119,6 +4463,7 @@ class ArmorsCompanion extends UpdateCompanion<Armor> {
       if (itemName != null) 'item_name': itemName,
       if (itemDescription != null) 'item_description': itemDescription,
       if (itemCat != null) 'item_cat': itemCat,
+      if (srdIndex != null) 'srd_index': srdIndex,
       if (name != null) 'name': name,
       if (desc != null) 'desc': desc,
       if (ac != null) 'ac': ac,
@@ -4133,6 +4478,7 @@ class ArmorsCompanion extends UpdateCompanion<Armor> {
     Value<String>? itemName,
     Value<String>? itemDescription,
     Value<int>? itemCat,
+    Value<String?>? srdIndex,
     Value<String>? name,
     Value<String>? desc,
     Value<int>? ac,
@@ -4145,6 +4491,7 @@ class ArmorsCompanion extends UpdateCompanion<Armor> {
       itemName: itemName ?? this.itemName,
       itemDescription: itemDescription ?? this.itemDescription,
       itemCat: itemCat ?? this.itemCat,
+      srdIndex: srdIndex ?? this.srdIndex,
       name: name ?? this.name,
       desc: desc ?? this.desc,
       ac: ac ?? this.ac,
@@ -4168,6 +4515,9 @@ class ArmorsCompanion extends UpdateCompanion<Armor> {
     }
     if (itemCat.present) {
       map['item_cat'] = Variable<int>(itemCat.value);
+    }
+    if (srdIndex.present) {
+      map['srd_index'] = Variable<String>(srdIndex.value);
     }
     if (name.present) {
       map['name'] = Variable<String>(name.value);
@@ -4197,6 +4547,7 @@ class ArmorsCompanion extends UpdateCompanion<Armor> {
           ..write('itemName: $itemName, ')
           ..write('itemDescription: $itemDescription, ')
           ..write('itemCat: $itemCat, ')
+          ..write('srdIndex: $srdIndex, ')
           ..write('name: $name, ')
           ..write('desc: $desc, ')
           ..write('ac: $ac, ')
@@ -4251,8 +4602,24 @@ class $CFeaturesTable extends CFeatures
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _srdIndexMeta = const VerificationMeta(
+    'srdIndex',
+  );
   @override
-  List<GeneratedColumn> get $columns => [featureID, featureName, featureDesc];
+  late final GeneratedColumn<String> srdIndex = GeneratedColumn<String>(
+    'srd_index',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    featureID,
+    featureName,
+    featureDesc,
+    srdIndex,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -4293,6 +4660,12 @@ class $CFeaturesTable extends CFeatures
     } else if (isInserting) {
       context.missing(_featureDescMeta);
     }
+    if (data.containsKey('srd_index')) {
+      context.handle(
+        _srdIndexMeta,
+        srdIndex.isAcceptableOrUnknown(data['srd_index']!, _srdIndexMeta),
+      );
+    }
     return context;
   }
 
@@ -4314,6 +4687,10 @@ class $CFeaturesTable extends CFeatures
         DriftSqlType.string,
         data['${effectivePrefix}feature_desc'],
       )!,
+      srdIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}srd_index'],
+      ),
     );
   }
 
@@ -4327,10 +4704,12 @@ class CFeature extends DataClass implements Insertable<CFeature> {
   final int featureID;
   final String featureName;
   final String featureDesc;
+  final String? srdIndex;
   const CFeature({
     required this.featureID,
     required this.featureName,
     required this.featureDesc,
+    this.srdIndex,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4338,6 +4717,9 @@ class CFeature extends DataClass implements Insertable<CFeature> {
     map['feature_i_d'] = Variable<int>(featureID);
     map['feature_name'] = Variable<String>(featureName);
     map['feature_desc'] = Variable<String>(featureDesc);
+    if (!nullToAbsent || srdIndex != null) {
+      map['srd_index'] = Variable<String>(srdIndex);
+    }
     return map;
   }
 
@@ -4346,6 +4728,9 @@ class CFeature extends DataClass implements Insertable<CFeature> {
       featureID: Value(featureID),
       featureName: Value(featureName),
       featureDesc: Value(featureDesc),
+      srdIndex: srdIndex == null && nullToAbsent
+          ? const Value.absent()
+          : Value(srdIndex),
     );
   }
 
@@ -4358,6 +4743,7 @@ class CFeature extends DataClass implements Insertable<CFeature> {
       featureID: serializer.fromJson<int>(json['featureID']),
       featureName: serializer.fromJson<String>(json['featureName']),
       featureDesc: serializer.fromJson<String>(json['featureDesc']),
+      srdIndex: serializer.fromJson<String?>(json['srdIndex']),
     );
   }
   @override
@@ -4367,6 +4753,7 @@ class CFeature extends DataClass implements Insertable<CFeature> {
       'featureID': serializer.toJson<int>(featureID),
       'featureName': serializer.toJson<String>(featureName),
       'featureDesc': serializer.toJson<String>(featureDesc),
+      'srdIndex': serializer.toJson<String?>(srdIndex),
     };
   }
 
@@ -4374,10 +4761,12 @@ class CFeature extends DataClass implements Insertable<CFeature> {
     int? featureID,
     String? featureName,
     String? featureDesc,
+    Value<String?> srdIndex = const Value.absent(),
   }) => CFeature(
     featureID: featureID ?? this.featureID,
     featureName: featureName ?? this.featureName,
     featureDesc: featureDesc ?? this.featureDesc,
+    srdIndex: srdIndex.present ? srdIndex.value : this.srdIndex,
   );
   CFeature copyWithCompanion(CFeaturesCompanion data) {
     return CFeature(
@@ -4388,6 +4777,7 @@ class CFeature extends DataClass implements Insertable<CFeature> {
       featureDesc: data.featureDesc.present
           ? data.featureDesc.value
           : this.featureDesc,
+      srdIndex: data.srdIndex.present ? data.srdIndex.value : this.srdIndex,
     );
   }
 
@@ -4396,46 +4786,54 @@ class CFeature extends DataClass implements Insertable<CFeature> {
     return (StringBuffer('CFeature(')
           ..write('featureID: $featureID, ')
           ..write('featureName: $featureName, ')
-          ..write('featureDesc: $featureDesc')
+          ..write('featureDesc: $featureDesc, ')
+          ..write('srdIndex: $srdIndex')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(featureID, featureName, featureDesc);
+  int get hashCode =>
+      Object.hash(featureID, featureName, featureDesc, srdIndex);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is CFeature &&
           other.featureID == this.featureID &&
           other.featureName == this.featureName &&
-          other.featureDesc == this.featureDesc);
+          other.featureDesc == this.featureDesc &&
+          other.srdIndex == this.srdIndex);
 }
 
 class CFeaturesCompanion extends UpdateCompanion<CFeature> {
   final Value<int> featureID;
   final Value<String> featureName;
   final Value<String> featureDesc;
+  final Value<String?> srdIndex;
   const CFeaturesCompanion({
     this.featureID = const Value.absent(),
     this.featureName = const Value.absent(),
     this.featureDesc = const Value.absent(),
+    this.srdIndex = const Value.absent(),
   });
   CFeaturesCompanion.insert({
     this.featureID = const Value.absent(),
     required String featureName,
     required String featureDesc,
+    this.srdIndex = const Value.absent(),
   }) : featureName = Value(featureName),
        featureDesc = Value(featureDesc);
   static Insertable<CFeature> custom({
     Expression<int>? featureID,
     Expression<String>? featureName,
     Expression<String>? featureDesc,
+    Expression<String>? srdIndex,
   }) {
     return RawValuesInsertable({
       if (featureID != null) 'feature_i_d': featureID,
       if (featureName != null) 'feature_name': featureName,
       if (featureDesc != null) 'feature_desc': featureDesc,
+      if (srdIndex != null) 'srd_index': srdIndex,
     });
   }
 
@@ -4443,11 +4841,13 @@ class CFeaturesCompanion extends UpdateCompanion<CFeature> {
     Value<int>? featureID,
     Value<String>? featureName,
     Value<String>? featureDesc,
+    Value<String?>? srdIndex,
   }) {
     return CFeaturesCompanion(
       featureID: featureID ?? this.featureID,
       featureName: featureName ?? this.featureName,
       featureDesc: featureDesc ?? this.featureDesc,
+      srdIndex: srdIndex ?? this.srdIndex,
     );
   }
 
@@ -4463,6 +4863,9 @@ class CFeaturesCompanion extends UpdateCompanion<CFeature> {
     if (featureDesc.present) {
       map['feature_desc'] = Variable<String>(featureDesc.value);
     }
+    if (srdIndex.present) {
+      map['srd_index'] = Variable<String>(srdIndex.value);
+    }
     return map;
   }
 
@@ -4471,7 +4874,8 @@ class CFeaturesCompanion extends UpdateCompanion<CFeature> {
     return (StringBuffer('CFeaturesCompanion(')
           ..write('featureID: $featureID, ')
           ..write('featureName: $featureName, ')
-          ..write('featureDesc: $featureDesc')
+          ..write('featureDesc: $featureDesc, ')
+          ..write('srdIndex: $srdIndex')
           ..write(')'))
         .toString();
   }
@@ -6129,6 +6533,9 @@ typedef $$CharactersTableCreateCompanionBuilder = CharactersCompanion Function({
   required String skillsList,
   required String inventoryID,
   required String inventoryNum,
+  Value<String> numHitDice,
+  Value<String> hitDiceSize,
+  required int currentHitPoints,
 });
 typedef $$CharactersTableUpdateCompanionBuilder = CharactersCompanion Function({
   Value<int> charID,
@@ -6158,6 +6565,9 @@ typedef $$CharactersTableUpdateCompanionBuilder = CharactersCompanion Function({
   Value<String> skillsList,
   Value<String> inventoryID,
   Value<String> inventoryNum,
+  Value<String> numHitDice,
+  Value<String> hitDiceSize,
+  Value<int> currentHitPoints,
 });
 
 class $$CharactersTableFilterComposer
@@ -6301,6 +6711,21 @@ class $$CharactersTableFilterComposer
 
   ColumnFilters<String> get inventoryNum => $composableBuilder(
     column: $table.inventoryNum,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get numHitDice => $composableBuilder(
+    column: $table.numHitDice,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hitDiceSize => $composableBuilder(
+    column: $table.hitDiceSize,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get currentHitPoints => $composableBuilder(
+    column: $table.currentHitPoints,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -6448,6 +6873,21 @@ class $$CharactersTableOrderingComposer
     column: $table.inventoryNum,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get numHitDice => $composableBuilder(
+    column: $table.numHitDice,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hitDiceSize => $composableBuilder(
+    column: $table.hitDiceSize,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get currentHitPoints => $composableBuilder(
+    column: $table.currentHitPoints,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CharactersTableAnnotationComposer
@@ -6561,6 +7001,21 @@ class $$CharactersTableAnnotationComposer
     column: $table.inventoryNum,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get numHitDice => $composableBuilder(
+    column: $table.numHitDice,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get hitDiceSize => $composableBuilder(
+    column: $table.hitDiceSize,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get currentHitPoints => $composableBuilder(
+    column: $table.currentHitPoints,
+    builder: (column) => column,
+  );
 }
 
 class $$CharactersTableTableManager
@@ -6621,6 +7076,9 @@ class $$CharactersTableTableManager
                 Value<String> skillsList = const Value.absent(),
                 Value<String> inventoryID = const Value.absent(),
                 Value<String> inventoryNum = const Value.absent(),
+                Value<String> numHitDice = const Value.absent(),
+                Value<String> hitDiceSize = const Value.absent(),
+                Value<int> currentHitPoints = const Value.absent(),
               }) => CharactersCompanion(
                 charID: charID,
                 name: name,
@@ -6649,6 +7107,9 @@ class $$CharactersTableTableManager
                 skillsList: skillsList,
                 inventoryID: inventoryID,
                 inventoryNum: inventoryNum,
+                numHitDice: numHitDice,
+                hitDiceSize: hitDiceSize,
+                currentHitPoints: currentHitPoints,
               ),
           createCompanionCallback:
               ({
@@ -6679,6 +7140,9 @@ class $$CharactersTableTableManager
                 required String skillsList,
                 required String inventoryID,
                 required String inventoryNum,
+                Value<String> numHitDice = const Value.absent(),
+                Value<String> hitDiceSize = const Value.absent(),
+                required int currentHitPoints,
               }) => CharactersCompanion.insert(
                 charID: charID,
                 name: name,
@@ -6707,6 +7171,9 @@ class $$CharactersTableTableManager
                 skillsList: skillsList,
                 inventoryID: inventoryID,
                 inventoryNum: inventoryNum,
+                numHitDice: numHitDice,
+                hitDiceSize: hitDiceSize,
+                currentHitPoints: currentHitPoints,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -6749,6 +7216,7 @@ typedef $$SpellsTableCreateCompanionBuilder = SpellsCompanion Function({
   required String spellSchool,
   required int range,
   required String duration,
+  Value<String?> srdIndex,
 });
 typedef $$SpellsTableUpdateCompanionBuilder = SpellsCompanion Function({
   Value<int> spellID,
@@ -6760,6 +7228,7 @@ typedef $$SpellsTableUpdateCompanionBuilder = SpellsCompanion Function({
   Value<String> spellSchool,
   Value<int> range,
   Value<String> duration,
+  Value<String?> srdIndex,
 });
 
 class $$SpellsTableFilterComposer
@@ -6813,6 +7282,11 @@ class $$SpellsTableFilterComposer
 
   ColumnFilters<String> get duration => $composableBuilder(
     column: $table.duration,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get srdIndex => $composableBuilder(
+    column: $table.srdIndex,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -6870,6 +7344,11 @@ class $$SpellsTableOrderingComposer
     column: $table.duration,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get srdIndex => $composableBuilder(
+    column: $table.srdIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SpellsTableAnnotationComposer
@@ -6915,6 +7394,9 @@ class $$SpellsTableAnnotationComposer
 
   GeneratedColumn<String> get duration =>
       $composableBuilder(column: $table.duration, builder: (column) => column);
+
+  GeneratedColumn<String> get srdIndex =>
+      $composableBuilder(column: $table.srdIndex, builder: (column) => column);
 }
 
 class $$SpellsTableTableManager
@@ -6954,6 +7436,7 @@ class $$SpellsTableTableManager
                 Value<String> spellSchool = const Value.absent(),
                 Value<int> range = const Value.absent(),
                 Value<String> duration = const Value.absent(),
+                Value<String?> srdIndex = const Value.absent(),
               }) => SpellsCompanion(
                 spellID: spellID,
                 spellName: spellName,
@@ -6964,6 +7447,7 @@ class $$SpellsTableTableManager
                 spellSchool: spellSchool,
                 range: range,
                 duration: duration,
+                srdIndex: srdIndex,
               ),
           createCompanionCallback:
               ({
@@ -6976,6 +7460,7 @@ class $$SpellsTableTableManager
                 required String spellSchool,
                 required int range,
                 required String duration,
+                Value<String?> srdIndex = const Value.absent(),
               }) => SpellsCompanion.insert(
                 spellID: spellID,
                 spellName: spellName,
@@ -6986,6 +7471,7 @@ class $$SpellsTableTableManager
                 spellSchool: spellSchool,
                 range: range,
                 duration: duration,
+                srdIndex: srdIndex,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -7023,6 +7509,7 @@ typedef $$ItemsTableCreateCompanionBuilder = ItemsCompanion Function({
   required String itemName,
   required String itemDescription,
   required int itemCat,
+  Value<String?> srdIndex,
   required bool wearable,
   required bool equipped,
   required int price,
@@ -7034,6 +7521,7 @@ typedef $$ItemsTableUpdateCompanionBuilder = ItemsCompanion Function({
   Value<String> itemName,
   Value<String> itemDescription,
   Value<int> itemCat,
+  Value<String?> srdIndex,
   Value<bool> wearable,
   Value<bool> equipped,
   Value<int> price,
@@ -7066,6 +7554,11 @@ class $$ItemsTableFilterComposer extends Composer<_$AppDatabase, $ItemsTable> {
 
   ColumnFilters<int> get itemCat => $composableBuilder(
     column: $table.itemCat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get srdIndex => $composableBuilder(
+    column: $table.srdIndex,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7124,6 +7617,11 @@ class $$ItemsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get srdIndex => $composableBuilder(
+    column: $table.srdIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get wearable => $composableBuilder(
     column: $table.wearable,
     builder: (column) => ColumnOrderings(column),
@@ -7173,6 +7671,9 @@ class $$ItemsTableAnnotationComposer
   GeneratedColumn<int> get itemCat =>
       $composableBuilder(column: $table.itemCat, builder: (column) => column);
 
+  GeneratedColumn<String> get srdIndex =>
+      $composableBuilder(column: $table.srdIndex, builder: (column) => column);
+
   GeneratedColumn<bool> get wearable =>
       $composableBuilder(column: $table.wearable, builder: (column) => column);
 
@@ -7221,6 +7722,7 @@ class $$ItemsTableTableManager
                 Value<String> itemName = const Value.absent(),
                 Value<String> itemDescription = const Value.absent(),
                 Value<int> itemCat = const Value.absent(),
+                Value<String?> srdIndex = const Value.absent(),
                 Value<bool> wearable = const Value.absent(),
                 Value<bool> equipped = const Value.absent(),
                 Value<int> price = const Value.absent(),
@@ -7231,6 +7733,7 @@ class $$ItemsTableTableManager
                 itemName: itemName,
                 itemDescription: itemDescription,
                 itemCat: itemCat,
+                srdIndex: srdIndex,
                 wearable: wearable,
                 equipped: equipped,
                 price: price,
@@ -7243,6 +7746,7 @@ class $$ItemsTableTableManager
                 required String itemName,
                 required String itemDescription,
                 required int itemCat,
+                Value<String?> srdIndex = const Value.absent(),
                 required bool wearable,
                 required bool equipped,
                 required int price,
@@ -7253,6 +7757,7 @@ class $$ItemsTableTableManager
                 itemName: itemName,
                 itemDescription: itemDescription,
                 itemCat: itemCat,
+                srdIndex: srdIndex,
                 wearable: wearable,
                 equipped: equipped,
                 price: price,
@@ -7489,6 +7994,7 @@ typedef $$WeaponsTableCreateCompanionBuilder = WeaponsCompanion Function({
   required String itemName,
   required String itemDescription,
   required int itemCat,
+  Value<String?> srdIndex,
   required int damageDieSize,
   required int numDice,
   required String damageType,
@@ -7502,6 +8008,7 @@ typedef $$WeaponsTableUpdateCompanionBuilder = WeaponsCompanion Function({
   Value<String> itemName,
   Value<String> itemDescription,
   Value<int> itemCat,
+  Value<String?> srdIndex,
   Value<int> damageDieSize,
   Value<int> numDice,
   Value<String> damageType,
@@ -7537,6 +8044,11 @@ class $$WeaponsTableFilterComposer
 
   ColumnFilters<int> get itemCat => $composableBuilder(
     column: $table.itemCat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get srdIndex => $composableBuilder(
+    column: $table.srdIndex,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7605,6 +8117,11 @@ class $$WeaponsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get srdIndex => $composableBuilder(
+    column: $table.srdIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get damageDieSize => $composableBuilder(
     column: $table.damageDieSize,
     builder: (column) => ColumnOrderings(column),
@@ -7663,6 +8180,9 @@ class $$WeaponsTableAnnotationComposer
 
   GeneratedColumn<int> get itemCat =>
       $composableBuilder(column: $table.itemCat, builder: (column) => column);
+
+  GeneratedColumn<String> get srdIndex =>
+      $composableBuilder(column: $table.srdIndex, builder: (column) => column);
 
   GeneratedColumn<int> get damageDieSize => $composableBuilder(
     column: $table.damageDieSize,
@@ -7728,6 +8248,7 @@ class $$WeaponsTableTableManager
                 Value<String> itemName = const Value.absent(),
                 Value<String> itemDescription = const Value.absent(),
                 Value<int> itemCat = const Value.absent(),
+                Value<String?> srdIndex = const Value.absent(),
                 Value<int> damageDieSize = const Value.absent(),
                 Value<int> numDice = const Value.absent(),
                 Value<String> damageType = const Value.absent(),
@@ -7740,6 +8261,7 @@ class $$WeaponsTableTableManager
                 itemName: itemName,
                 itemDescription: itemDescription,
                 itemCat: itemCat,
+                srdIndex: srdIndex,
                 damageDieSize: damageDieSize,
                 numDice: numDice,
                 damageType: damageType,
@@ -7754,6 +8276,7 @@ class $$WeaponsTableTableManager
                 required String itemName,
                 required String itemDescription,
                 required int itemCat,
+                Value<String?> srdIndex = const Value.absent(),
                 required int damageDieSize,
                 required int numDice,
                 required String damageType,
@@ -7766,6 +8289,7 @@ class $$WeaponsTableTableManager
                 itemName: itemName,
                 itemDescription: itemDescription,
                 itemCat: itemCat,
+                srdIndex: srdIndex,
                 damageDieSize: damageDieSize,
                 numDice: numDice,
                 damageType: damageType,
@@ -7810,6 +8334,7 @@ typedef $$ArmorsTableCreateCompanionBuilder = ArmorsCompanion Function({
   required String itemName,
   required String itemDescription,
   required int itemCat,
+  Value<String?> srdIndex,
   required String name,
   required String desc,
   required int ac,
@@ -7822,6 +8347,7 @@ typedef $$ArmorsTableUpdateCompanionBuilder = ArmorsCompanion Function({
   Value<String> itemName,
   Value<String> itemDescription,
   Value<int> itemCat,
+  Value<String?> srdIndex,
   Value<String> name,
   Value<String> desc,
   Value<int> ac,
@@ -7856,6 +8382,11 @@ class $$ArmorsTableFilterComposer
 
   ColumnFilters<int> get itemCat => $composableBuilder(
     column: $table.itemCat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get srdIndex => $composableBuilder(
+    column: $table.srdIndex,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7919,6 +8450,11 @@ class $$ArmorsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get srdIndex => $composableBuilder(
+    column: $table.srdIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get name => $composableBuilder(
     column: $table.name,
     builder: (column) => ColumnOrderings(column),
@@ -7973,6 +8509,9 @@ class $$ArmorsTableAnnotationComposer
   GeneratedColumn<int> get itemCat =>
       $composableBuilder(column: $table.itemCat, builder: (column) => column);
 
+  GeneratedColumn<String> get srdIndex =>
+      $composableBuilder(column: $table.srdIndex, builder: (column) => column);
+
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
 
@@ -8024,6 +8563,7 @@ class $$ArmorsTableTableManager
                 Value<String> itemName = const Value.absent(),
                 Value<String> itemDescription = const Value.absent(),
                 Value<int> itemCat = const Value.absent(),
+                Value<String?> srdIndex = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String> desc = const Value.absent(),
                 Value<int> ac = const Value.absent(),
@@ -8035,6 +8575,7 @@ class $$ArmorsTableTableManager
                 itemName: itemName,
                 itemDescription: itemDescription,
                 itemCat: itemCat,
+                srdIndex: srdIndex,
                 name: name,
                 desc: desc,
                 ac: ac,
@@ -8048,6 +8589,7 @@ class $$ArmorsTableTableManager
                 required String itemName,
                 required String itemDescription,
                 required int itemCat,
+                Value<String?> srdIndex = const Value.absent(),
                 required String name,
                 required String desc,
                 required int ac,
@@ -8059,6 +8601,7 @@ class $$ArmorsTableTableManager
                 itemName: itemName,
                 itemDescription: itemDescription,
                 itemCat: itemCat,
+                srdIndex: srdIndex,
                 name: name,
                 desc: desc,
                 ac: ac,
@@ -8101,11 +8644,13 @@ typedef $$CFeaturesTableCreateCompanionBuilder = CFeaturesCompanion Function({
   Value<int> featureID,
   required String featureName,
   required String featureDesc,
+  Value<String?> srdIndex,
 });
 typedef $$CFeaturesTableUpdateCompanionBuilder = CFeaturesCompanion Function({
   Value<int> featureID,
   Value<String> featureName,
   Value<String> featureDesc,
+  Value<String?> srdIndex,
 });
 
 class $$CFeaturesTableFilterComposer
@@ -8129,6 +8674,11 @@ class $$CFeaturesTableFilterComposer
 
   ColumnFilters<String> get featureDesc => $composableBuilder(
     column: $table.featureDesc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get srdIndex => $composableBuilder(
+    column: $table.srdIndex,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -8156,6 +8706,11 @@ class $$CFeaturesTableOrderingComposer
     column: $table.featureDesc,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get srdIndex => $composableBuilder(
+    column: $table.srdIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CFeaturesTableAnnotationComposer
@@ -8179,6 +8734,9 @@ class $$CFeaturesTableAnnotationComposer
     column: $table.featureDesc,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get srdIndex =>
+      $composableBuilder(column: $table.srdIndex, builder: (column) => column);
 }
 
 class $$CFeaturesTableTableManager
@@ -8212,20 +8770,24 @@ class $$CFeaturesTableTableManager
                 Value<int> featureID = const Value.absent(),
                 Value<String> featureName = const Value.absent(),
                 Value<String> featureDesc = const Value.absent(),
+                Value<String?> srdIndex = const Value.absent(),
               }) => CFeaturesCompanion(
                 featureID: featureID,
                 featureName: featureName,
                 featureDesc: featureDesc,
+                srdIndex: srdIndex,
               ),
           createCompanionCallback:
               ({
                 Value<int> featureID = const Value.absent(),
                 required String featureName,
                 required String featureDesc,
+                Value<String?> srdIndex = const Value.absent(),
               }) => CFeaturesCompanion.insert(
                 featureID: featureID,
                 featureName: featureName,
                 featureDesc: featureDesc,
+                srdIndex: srdIndex,
               ),
           withReferenceMapper: (p0) => p0
               .map(

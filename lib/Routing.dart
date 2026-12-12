@@ -4,6 +4,8 @@ import 'package:final_project/ui/core/Pages/SettingsPage.dart';
 import 'package:final_project/ui/core/Pages/MainScaffold.dart';
 import 'package:final_project/ui/core/Pages/NoteEditPage.dart';
 import 'package:final_project/ui/core/Pages/RollHistoryPage.dart';
+import 'package:final_project/ui/core/Pages/FeaturesPage.dart';
+import 'package:final_project/ui/core/Pages/FeatureDetailPage.dart';
 
 //
 // // router paths
@@ -15,5 +17,11 @@ final router = GoRouter(routes: [
         NoteEditPage(noteID: int.tryParse(state.pathParameters['id'] ?? '') ?? 0),
   ),
   GoRoute(path: "/RollHistory", builder: (context, state) => RollHistoryPage()),
+  GoRoute(path: "/features", builder: (context, state) => FeaturesPage()),
+  GoRoute(
+    path: "/feature/:id",
+    builder: (context, state) => FeatureDetailPage(
+        featureID: int.tryParse(state.pathParameters['id'] ?? '') ?? 0),
+  ),
 ]);
 
