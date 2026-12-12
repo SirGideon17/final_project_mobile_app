@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:final_project/Data/app_scope.dart';
 
 class FeaturesPage extends StatefulWidget {
-  const FeaturesPage({super.key});
+  const FeaturesPage({super.key, this.embedded = false});
+  final bool embedded;
+
 
   @override
   State<FeaturesPage> createState() => _FeaturesPageState();
@@ -27,7 +29,7 @@ class _FeaturesPageState extends State<FeaturesPage> {
     final charId = app.currentCharId.value;
 
     return Scaffold(
-      appBar: AppBar(
+        appBar: widget.embedded ? null : AppBar(
         title: const Text('Features'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         leading: const BackButton(),
