@@ -18,14 +18,14 @@ class MainScaffold extends StatefulWidget {
 
 class MainScaffoldState extends State<MainScaffold> {
 
-  var _selectedIndex = 1;
+  var _selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
 
     final (title, page) = switch (_selectedIndex) {
       2 => ("DiceGeneratorPage", DiceGeneratorPage()),
-      0 => ("Notes Page", NotesPage()),
+      3 => ("Notes Page", NotesPage()),
       1 => ("Features Page", FeaturesPage()),
       _ => ("Home", HomePage())
     };
@@ -51,7 +51,7 @@ class MainScaffoldState extends State<MainScaffold> {
           NavigationDestination(icon: Icon(Icons.note_alt), label: "Notes"),
           NavigationDestination(icon: Icon(Icons.home), label: "Home"),
           NavigationDestination(icon: Icon(Icons.casino_rounded), label: "dice generator"),
-          NavigationDestination(icon: Icon(Icons.list), label: "Character Features")
+          NavigationDestination(icon: Icon(Icons.list), label: "Features")
         ],
       )
     );

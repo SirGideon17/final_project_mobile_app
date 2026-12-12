@@ -56,7 +56,9 @@ class SrdImporter {
       skillsList: 'Athletics,Intimidation',
       inventoryID: '',
       inventoryNum: '',
-      currentHitPoints: 13,
+      currentHitPoints: Value(13),
+      numHitDice: const Value('0,0,1,0'),
+
     ));
     await db.into(db.spellSlots).insert(
       SpellSlotsCompanion(charID: Value(id)),

@@ -44,7 +44,7 @@ class Characters extends Table {
   TextColumn get inventoryNum => text()();
   TextColumn get numHitDice => text().withDefault(const Constant('0,0,0,0'))();
   TextColumn get hitDiceSize => text().withDefault(const Constant('6,8,10,12'))();
-  IntColumn get currentHitPoints => integer()();
+  IntColumn get currentHitPoints => integer().withDefault(const Constant(1))();
 }
 
 class Spells extends Table {
@@ -184,7 +184,7 @@ class AppDatabase extends _$AppDatabase {
 
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -200,8 +200,14 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(weapons, weapons.srdIndex);
         await m.addColumn(armors, armors.srdIndex);
       }
+      if (from < 4) {
+        await m.addColumn(characters, characters.numHitDice);
+        await m.addColumn(characters, characters.hitDiceSize);
+        await m.addColumn(characters, characters.currentHitPoints);
+      }
     },
   );
+
 
 
 

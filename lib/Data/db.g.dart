@@ -345,7 +345,8 @@ class $CharactersTable extends Characters
     aliasedName,
     false,
     type: DriftSqlType.int,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -656,8 +657,6 @@ class $CharactersTable extends Characters
           _currentHitPointsMeta,
         ),
       );
-    } else if (isInserting) {
-      context.missing(_currentHitPointsMeta);
     }
     return context;
   }
@@ -1331,7 +1330,7 @@ class CharactersCompanion extends UpdateCompanion<Character> {
     required String inventoryNum,
     this.numHitDice = const Value.absent(),
     this.hitDiceSize = const Value.absent(),
-    required int currentHitPoints,
+    this.currentHitPoints = const Value.absent(),
   }) : name = Value(name),
        charStr = Value(charStr),
        charDex = Value(charDex),
@@ -1357,8 +1356,7 @@ class CharactersCompanion extends UpdateCompanion<Character> {
        charChrSav = Value(charChrSav),
        skillsList = Value(skillsList),
        inventoryID = Value(inventoryID),
-       inventoryNum = Value(inventoryNum),
-       currentHitPoints = Value(currentHitPoints);
+       inventoryNum = Value(inventoryNum);
   static Insertable<Character> custom({
     Expression<int>? charID,
     Expression<String>? name,
@@ -6535,7 +6533,7 @@ typedef $$CharactersTableCreateCompanionBuilder = CharactersCompanion Function({
   required String inventoryNum,
   Value<String> numHitDice,
   Value<String> hitDiceSize,
-  required int currentHitPoints,
+  Value<int> currentHitPoints,
 });
 typedef $$CharactersTableUpdateCompanionBuilder = CharactersCompanion Function({
   Value<int> charID,
@@ -7142,7 +7140,7 @@ class $$CharactersTableTableManager
                 required String inventoryNum,
                 Value<String> numHitDice = const Value.absent(),
                 Value<String> hitDiceSize = const Value.absent(),
-                required int currentHitPoints,
+                Value<int> currentHitPoints = const Value.absent(),
               }) => CharactersCompanion.insert(
                 charID: charID,
                 name: name,
